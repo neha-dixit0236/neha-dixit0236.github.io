@@ -12,10 +12,32 @@ execute:
   message: false
 ---
 
+```{r}
+Sys.setenv(MARIADB_TLS_DISABLE_PEER_VERIFICATION = 1)
+
+con_traffic <- DBI::dbConnect(
+
+  RMariaDB::MariaDB(),
+
+  dbname = "traffic",
+
+  host = Sys.getenv("TRAFFIC_HOST"),
+
+  user = Sys.getenv("TRAFFIC_USER"),
+
+  password = Sys.getenv("TRAFFIC_PWD")
+
+)
+```
 
 
+```{sql}
+--| connection: con_traffic
+--| max.print: -1
 
+SHOW TABLES;
 
+```
 
 
 

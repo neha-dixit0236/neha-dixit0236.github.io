@@ -19,6 +19,9 @@ website:
       - text: Data Science Ethics
         menu:
           - href: ethics.qmd
+      - text: SQL Analysis
+        menu:
+          - href: sqlsopp.qmd
 
 
 format:
