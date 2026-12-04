@@ -1,0 +1,21 @@
+---
+title: "An Analysis on the Stanford Open Policing Project"
+description: "Done entirely in SQL"
+author: Neha Dixit
+date: December 4, 2026
+format:
+  html:
+    code-fold: true
+    code-summary: "Show the code"
+execute:
+  warning: false
+  message: false
+---
+
+
+
+
+
+
+
+
