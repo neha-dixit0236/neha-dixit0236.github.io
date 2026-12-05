@@ -196,39 +196,26 @@ ORDER BY search_rate_pct DESC;
 
 # Visualizing our Data
 
-## Visualization 1
+## North Carolina Traffic Stop Search Rates by Race and Sex
 
 ```{r}
-library(ggplot2)
+library(tidyverse)
 
 ggplot(
   race_sex_summary,
-  aes(
-    x = race_group,
-    y = search_rate_pct,
-    color = sex_group,
-    group = sex_group
-  )
-) +
-  geom_point(
-    position = position_dodge(width = 0.4),
-    size = 3
-  ) +
+  aes(x = search_rate_pct, y = race_group, fill = sex_group)) +
+  geom_col(position = position_dodge(width = 0.8), width = 0.7) +
   facet_wrap(~ department) +
   labs(
     title = "Traffic Stop Search Rates by Race and Recorded Sex",
     subtitle = "Charlotte, Durham, and Raleigh",
-    x = "Recorded race of stopped subject",
-    y = "Stops resulting in a search (%)",
-    color = "Recorded sex",
-    caption = "Source: Stanford Open Policing Project. Records with missing race, sex, or search status excluded."
+    x = "Stops Resulting in a Search (%)",
+    y = "Recorded Race of Driver"
   ) +
-  theme_minimal() +
-  theme(
-    axis.text.x = element_text(angle = 35, hjust = 1),
-    plot.title = element_text(face = "bold")
-  )
+  theme_minimal() 
 ```
+
+
 
 
 ## Visualization 2

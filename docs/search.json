@@ -186,7 +186,7 @@
     "href": "sqlsopp.html#visualization-1",
     "title": "An Analysis on the Stanford Open Policing Project",
     "section": "Visualization 1",
-    "text": "Visualization 1\n\n\nShow the code\nlibrary(ggplot2)\n\nggplot(\n  race_sex_summary,\n  aes(\n    x = race_group,\n    y = search_rate_pct,\n    color = sex_group,\n    group = sex_group\n  )\n) +\n  geom_point(\n    position = position_dodge(width = 0.4),\n    size = 3\n  ) +\n  facet_wrap(~ department) +\n  labs(\n    title = \"Traffic Stop Search Rates by Race and Recorded Sex\",\n    subtitle = \"Charlotte, Durham, and Raleigh\",\n    x = \"Recorded race of stopped subject\",\n    y = \"Stops resulting in a search (%)\",\n    color = \"Recorded sex\",\n    caption = \"Source: Stanford Open Policing Project. Records with missing race, sex, or search status excluded.\"\n  ) +\n  theme_minimal() +\n  theme(\n    axis.text.x = element_text(angle = 35, hjust = 1),\n    plot.title = element_text(face = \"bold\")\n  )"
+    "text": "Visualization 1\n\n\nShow the code\nlibrary(tidyverse)\n\nggplot(\n  race_sex_summary, aes(x = search_rate_pct, y = race_group, color = sex_group)) +\n  geom_point(position = position_dodge(width = 0.5), size = 3) +\n  facet_wrap(~ department) +\n  labs(\n    title = \"Traffic Stop Search Rates by Race and Recorded Sex\",\n    subtitle = \"Charlotte, Durham, and Raleigh\",\n    x = \"Stops Resulting in a Search (%)\",\n    y = \"Recorded Race of Driver\",\n    color = \"Sex\"\n  )"
   },
   {
     "objectID": "sqlsopp.html#visualization-2",
@@ -194,5 +194,33 @@
     "title": "An Analysis on the Stanford Open Policing Project",
     "section": "Visualization 2",
     "text": "Visualization 2\n\n\nShow the code\nggplot(\n  department_summary,\n  aes(\n    x = reorder(department, search_rate_pct),\n    y = search_rate_pct\n  )\n) +\n  geom_col() +\n  labs(\n    title = \"Overall Traffic Stop Search Rates by Department\",\n    subtitle = \"Charlotte, Durham, and Raleigh\",\n    x = \"Police department\",\n    y = \"Stops resulting in a search (%)\",\n    caption = \"Source: Stanford Open Policing Project. Only records with nonmissing race, sex, and search status are included.\"\n  ) +\n  theme_minimal() +\n  theme(\n    plot.title = element_text(face = \"bold\")\n  )"
+  },
+  {
+    "objectID": "sqlsopp.html#visualization-1-option-1",
+    "href": "sqlsopp.html#visualization-1-option-1",
+    "title": "An Analysis on the Stanford Open Policing Project",
+    "section": "Visualization 1 option 1",
+    "text": "Visualization 1 option 1\n\n\nShow the code\nlibrary(ggplot2)\n\nggplot(\n  race_sex_summary,\n  aes(\n    x = race_group,\n    y = search_rate_pct,\n    color = sex_group,\n    group = sex_group\n  )\n) +\n  geom_point(\n    position = position_dodge(width = 0.4),\n    size = 3\n  ) +\n  facet_wrap(~ department) +\n  labs(\n    title = \"Traffic Stop Search Rates by Race and Recorded Sex\",\n    subtitle = \"Charlotte, Durham, and Raleigh\",\n    x = \"Recorded race of stopped subject\",\n    y = \"Stops resulting in a search (%)\",\n    color = \"Recorded sex\",\n    caption = \"Source: Stanford Open Policing Project. Records with missing race, sex, or search status excluded.\"\n  ) +\n  theme_minimal() +\n  theme(\n    axis.text.x = element_text(angle = 35, hjust = 1),\n    plot.title = element_text(face = \"bold\")\n  )"
+  },
+  {
+    "objectID": "sqlsopp.html#visualization-1-option-2",
+    "href": "sqlsopp.html#visualization-1-option-2",
+    "title": "An Analysis on the Stanford Open Policing Project",
+    "section": "Visualization 1 Option 2",
+    "text": "Visualization 1 Option 2\n\n\nShow the code\nggplot(\n  race_sex_summary,\n  aes(\n    x = search_rate_pct,\n    y = race_group,\n    color = sex_group\n  )\n) +\n  geom_point(\n    position = position_dodge(width = 0.5),\n    size = 3\n  ) +\n  facet_wrap(~ department) +\n  labs(\n    title = \"Traffic Stop Search Rates by Race and Recorded Sex\",\n    subtitle = \"Charlotte, Durham, and Raleigh\",\n    x = \"Stops resulting in a search (%)\",\n    y = \"Recorded race of stopped subject\",\n    color = \"Recorded sex\",\n    caption = \"Source: Stanford Open Policing Project. Records with missing race, sex, or search status excluded.\"\n  ) +\n  theme_minimal() +\n  theme(\n    plot.title = element_text(face = \"bold\"),\n    axis.text.y = element_text(size = 9)\n  )"
+  },
+  {
+    "objectID": "sqlsopp.html#visualization-1-option-3",
+    "href": "sqlsopp.html#visualization-1-option-3",
+    "title": "An Analysis on the Stanford Open Policing Project",
+    "section": "Visualization 1 Option 3",
+    "text": "Visualization 1 Option 3\n\n\nShow the code\nggplot(\n  race_sex_summary,\n  aes(\n    x = search_rate_pct,\n    y = race_group,\n    fill = sex_group\n  )\n) +\n  geom_col(\n    position = position_dodge(width = 0.8),\n    width = 0.7\n  ) +\n  facet_wrap(~ department) +\n  labs(\n    title = \"Traffic Stop Search Rates by Race and Recorded Sex\",\n    subtitle = \"Charlotte, Durham, and Raleigh\",\n    x = \"Stops resulting in a search (%)\",\n    y = \"Recorded race of stopped subject\",\n    fill = \"Recorded sex\",\n    caption = \"Source: Stanford Open Policing Project. Records with missing race, sex, or search status excluded.\"\n  ) +\n  theme_minimal() +\n  theme(\n    plot.title = element_text(face = \"bold\"),\n    axis.text.y = element_text(size = 9)\n  )"
+  },
+  {
+    "objectID": "sqlsopp.html#north-carolina-traffic-stop-search-rates-by-race-and-sex",
+    "href": "sqlsopp.html#north-carolina-traffic-stop-search-rates-by-race-and-sex",
+    "title": "An Analysis on the Stanford Open Policing Project",
+    "section": "North Carolina Traffic Stop Search Rates by Race and Sex",
+    "text": "North Carolina Traffic Stop Search Rates by Race and Sex\n\n\nShow the code\nlibrary(tidyverse)\n\nggplot(\n  race_sex_summary,\n  aes(x = search_rate_pct, y = race_group, fill = sex_group)) +\n  geom_col(position = position_dodge(width = 0.8), width = 0.7) +\n  facet_wrap(~ department) +\n  labs(\n    title = \"Traffic Stop Search Rates by Race and Recorded Sex\",\n    subtitle = \"Charlotte, Durham, and Raleigh\",\n    x = \"Stops Resulting in a Search (%)\",\n    y = \"Recorded Race of Driver\"\n  ) +\n  theme_minimal()"
   }
 ]
