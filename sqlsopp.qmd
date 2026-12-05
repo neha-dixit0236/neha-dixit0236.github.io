@@ -31,13 +31,43 @@ con_traffic <- DBI::dbConnect(
 ```
 
 
+
+
+
 ```{sql}
 --| connection: con_traffic
 --| max.print: -1
 
-SHOW TABLES;
+-- Find all tables and their column names
+
+SELECT
+    TABLE_NAME,
+    COLUMN_NAME,
+    DATA_TYPE
+FROM INFORMATION_SCHEMA.COLUMNS
+WHERE TABLE_SCHEMA = DATABASE()
+ORDER BY TABLE_NAME, ORDINAL_POSITION;
+ 
 
 ```
 
 
+
+## Introduction
+
+General notes:
+
+- talk about traffic stops in general
+- Talk about what SOPP even is
+- Zoom in on what i'm doing -> my question, how i'm going to go about doing it (looking at the datasets, etc) and the plots and stuff
+- Also talk about the fact that I am focusing on North Carolina (give a reason for this?)
+
+In this project, I will be looking at the Stanford Open Policing Project dataset. Specifically, I will be answering the question: Do traffic-stop search rates differ by the race and recorded sex of the driver across three North Carolina police datasets
+
+Traffic stops are a frequent way that individuals interact with law enforcement. Thus, in this project, I will be looking at whether the percentage of traffic stops that result in a search/arrest differs across variuos racial groups and sex. For this analysis, I will use three North Carolina datasets fro the Stanford Open Policing Project: Charlotte, Durham, and Raleigh. First, I will combine the records using SQL. Then, I will calculate search rates by race, sex, and department to compare patterns across the three locations.
+
+FIX THIS INTRO!!!!!!
+
+
+## SQL Stuff
 
