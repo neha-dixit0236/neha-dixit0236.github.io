@@ -34,26 +34,8 @@ con_traffic <- DBI::dbConnect(
 
 
 
-```{sql}
---| connection: con_traffic
---| max.print: -1
 
--- Find all tables and their column names
-
-SELECT
-    TABLE_NAME,
-    COLUMN_NAME,
-    DATA_TYPE
-FROM INFORMATION_SCHEMA.COLUMNS
-WHERE TABLE_SCHEMA = DATABASE()
-ORDER BY TABLE_NAME, ORDINAL_POSITION;
- 
-
-```
-
-
-
-## Introduction
+# Introduction
 
 General notes:
 
@@ -69,5 +51,266 @@ Traffic stops are a frequent way that individuals interact with law enforcement.
 FIX THIS INTRO!!!!!!
 
 
-## SQL Stuff
+# SQL Stuff
+
+First, let's check the number of records and date coverage for each table.
+
+```{sql}
+--| connection: con_traffic
+--| max.print: -1
+
+
+SELECT
+    'Charlotte' AS department,
+    COUNT(*) AS total_stops,
+    MIN(date) AS first_stop_date,
+    MAX(date) AS last_stop_date
+FROM nc_charlotte_2020_04_01
+
+UNION ALL
+
+SELECT
+    'Durham' AS department,
+    COUNT(*) AS total_stops,
+    MIN(date) AS first_stop_date,
+    MAX(date) AS last_stop_date
+FROM nc_durham_2020_04_01
+
+UNION ALL
+
+SELECT
+    'Raleigh' AS department,
+    COUNT(*) AS total_stops,
+    MIN(date) AS first_stop_date,
+    MAX(date) AS last_stop_date
+FROM nc_raleigh_2020_04_01
+
+ORDER BY department;
+```
+
+
+Now, let's combine these three datasets (LIST OUT WHAT DATASETS WE ARE USING) and calculate the number and percentage of stops hat resulted in a search for each race and sex group within each department.
+
+```{sql}
+--| connection: con_traffic
+--| max.print: -1
+--| output.var: race_sex_summary
+
+WITH all_stops AS (
+
+    SELECT
+        'Charlotte' AS department,
+        date,
+        subject_race,
+        subject_sex,
+        subject_age,
+        search_conducted
+    FROM nc_charlotte_2020_04_01
+
+    UNION ALL
+
+    SELECT
+        'Durham' AS department,
+        date,
+        subject_race,
+        subject_sex,
+        subject_age,
+        search_conducted
+    FROM nc_durham_2020_04_01
+
+    UNION ALL
+
+    SELECT
+        'Raleigh' AS department,
+        date,
+        subject_race,
+        subject_sex,
+        subject_age,
+        search_conducted
+    FROM nc_raleigh_2020_04_01
+),
+
+clean_stops AS (
+
+    SELECT
+        department,
+        LOWER(TRIM(subject_race)) AS race_group,
+        LOWER(TRIM(subject_sex)) AS sex_group,
+        search_conducted
+    FROM all_stops
+    WHERE subject_race IS NOT NULL
+      AND TRIM(subject_race) <> ''
+      AND subject_sex IS NOT NULL
+      AND TRIM(subject_sex) <> ''
+      AND search_conducted IN (0, 1)
+)
+
+SELECT
+    department,
+    race_group,
+    sex_group,
+    COUNT(*) AS total_stops,
+    SUM(
+        CASE
+            WHEN search_conducted = 1 THEN 1
+            ELSE 0
+        END
+    ) AS total_searches,
+    ROUND(
+        100.0 * AVG(
+            CASE
+                WHEN search_conducted = 1 THEN 1.0
+                ELSE 0.0
+            END
+        ),
+        2
+    ) AS search_rate_pct
+
+FROM clean_stops
+
+GROUP BY
+    department,
+    race_group,
+    sex_group
+
+ORDER BY
+    department,
+    race_group,
+    sex_group;
+
+
+```
+
+
+Finally, let's use SQL to create a department-level comparison of police stops.
+
+```{sql}
+--| connection: con_traffic
+--| max.print: -1
+--| output.var: department_summary
+
+WITH all_stops AS (
+
+    SELECT
+        'Charlotte' AS department,
+        search_conducted,
+        subject_race,
+        subject_sex
+    FROM nc_charlotte_2020_04_01
+
+    UNION ALL
+
+    SELECT
+        'Durham' AS department,
+        search_conducted,
+        subject_race,
+        subject_sex
+    FROM nc_durham_2020_04_01
+
+    UNION ALL
+
+    SELECT
+        'Raleigh' AS department,
+        search_conducted,
+        subject_race,
+        subject_sex
+    FROM nc_raleigh_2020_04_01
+)
+
+SELECT
+    department,
+    COUNT(*) AS total_stops,
+    SUM(
+        CASE
+            WHEN search_conducted = 1 THEN 1
+            ELSE 0
+        END
+    ) AS total_searches,
+    ROUND(
+        100.0 * AVG(
+            CASE
+                WHEN search_conducted = 1 THEN 1.0
+                ELSE 0.0
+            END
+        ),
+        2
+    ) AS search_rate_pct
+
+FROM all_stops
+
+WHERE subject_race IS NOT NULL
+  AND TRIM(subject_race) <> ''
+  AND subject_sex IS NOT NULL
+  AND TRIM(subject_sex) <> ''
+  AND search_conducted IN (0, 1)
+
+GROUP BY department
+
+ORDER BY search_rate_pct DESC;
+```
+
+
+
+# Creating our Visualizations
+
+## Visualization 1
+
+```{r}
+library(ggplot2)
+
+ggplot(
+  race_sex_summary,
+  aes(
+    x = race_group,
+    y = search_rate_pct,
+    color = sex_group,
+    group = sex_group
+  )
+) +
+  geom_point(
+    position = position_dodge(width = 0.4),
+    size = 3
+  ) +
+  facet_wrap(~ department) +
+  labs(
+    title = "Traffic Stop Search Rates by Race and Recorded Sex",
+    subtitle = "Charlotte, Durham, and Raleigh",
+    x = "Recorded race of stopped subject",
+    y = "Stops resulting in a search (%)",
+    color = "Recorded sex",
+    caption = "Source: Stanford Open Policing Project. Records with missing race, sex, or search status excluded."
+  ) +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 35, hjust = 1),
+    plot.title = element_text(face = "bold")
+  )
+```
+
+
+## Visualization 2
+
+```{r}
+ggplot(
+  department_summary,
+  aes(
+    x = reorder(department, search_rate_pct),
+    y = search_rate_pct
+  )
+) +
+  geom_col() +
+  labs(
+    title = "Overall Traffic Stop Search Rates by Department",
+    subtitle = "Charlotte, Durham, and Raleigh",
+    x = "Police department",
+    y = "Stops resulting in a search (%)",
+    caption = "Source: Stanford Open Policing Project. Only records with nonmissing race, sex, and search status are included."
+  ) +
+  theme_minimal() +
+  theme(
+    plot.title = element_text(face = "bold")
+  )
+```
+
+
 
