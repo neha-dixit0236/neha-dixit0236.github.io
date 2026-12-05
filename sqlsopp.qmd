@@ -141,7 +141,8 @@ ORDER BY department, race_group, sex_group;
 ```
 
 
-Finally, we can calculate the overall rate of traffic stops that lead to searches across Charlotte, Durham, and Raleigh.
+
+Finally, we can calculate the overall rate of traffic stops that lead to searches across Charlotte, Durham, and Raleigh, as well as the total number of searches and stops for each department.
 
 ```{sql}
 --| connection: con_traffic

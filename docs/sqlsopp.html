@@ -525,7 +525,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>From this table, we can see that the Charlotte dataset (nc_charlotte_2020_04_01) contains 1598453 total recorded stops, the Durham dataset (nc_durham_2020_04_01) contains 326024 recorded stops, and the Raleigh dataset (nc_raleigh_2020_04_01) contains 856400 stops. Additionally, the datasets record stops from January 1st, 2001 to December 31st, 2015. Thus, we have substantial data that we can use to look at the relationship between the rate of traffic stops and a driver’s race and sex.</p>
-<p>Now, let’s combine these three datasets (LIST OUT WHAT DATASETS WE ARE USING) and calculate the number and percentage of stops hat resulted in a search for each race and sex group within each department.</p>
+<p>Now, we can combine the information from the Charlotte, Durham, and Raleigh datasets to check whether traffic stop search rates differ by the race and sex of the driver. Using SQL, we can group the records by race and sex and calculate the total number of stops, searches, and the percentage of stops that resulted in a search for each department.</p>
 <div class="cell" data-output.var="race_sex_summary">
 <details class="code-fold">
 <summary>Show the code</summary>
@@ -581,7 +581,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> department, race_group, sex_group;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>Finally, let’s use SQL to create a department-level comparison of police stops.</p>
+<p>Finally, we can calculate the overall rate of traffic stops that lead to searches across Charlotte, Durham, and Raleigh, as well as the total number of searches and stops for each department.</p>
 <div class="cell" data-output.var="department_summary">
 <details class="code-fold">
 <summary>Show the code</summary>
