@@ -207,18 +207,17 @@ ggplot(
   geom_col(position = position_dodge(width = 0.8), width = 0.7) +
   facet_wrap(~ department) +
   labs(
-    title = "Traffic Stop Search Rates by Race and Recorded Sex",
-    subtitle = "Charlotte, Durham, and Raleigh",
+    title = "Traffic Stop Search Rates by Race and Sex",
     x = "Stops Resulting in a Search (%)",
     y = "Recorded Race of Driver"
   ) +
   theme_minimal() 
 ```
 
+The visual above compares traffic stop search rates across different race and sex groups in three North Carolina cities: Charlotte, Durham, and Raleigh. Looking at the visual, we can see that in all three departments and race categories, the rate of traffic stops that result in search rates for male drivers are higher than those for female drivers. Additionally, Black and Hispanic male drivers have the highest recorded search rates across all three departments, with Black male search rates ranging from around 7-12% and Hispanic male search rates ranging from around 6-8%. On the other hand, Asian/Pacific Islander drivers have much lower search rates (around 1.5-3.5% across the three departments). Additionally, we can see that across the departments, the search rate for Black male drivers is higher in Charlotte (around 11%) and Durham (around 12%) than in Raleigh (around 7%). Ultimately, the visual shows us that there does seem to be an association between the race of a driver and the rate of traffic stops that result in stops in these North Carolina cities.
 
 
-
-## Visualization 2
+## Overall North Carolina Traffic Stop Search Rates
 
 ```{r}
 ggplot(

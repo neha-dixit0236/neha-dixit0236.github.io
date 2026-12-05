@@ -386,7 +386,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#visualizing-our-data" id="toc-visualizing-our-data" class="nav-link" data-scroll-target="#visualizing-our-data">Visualizing our Data</a>
   <ul class="collapse">
   <li><a href="#north-carolina-traffic-stop-search-rates-by-race-and-sex" id="toc-north-carolina-traffic-stop-search-rates-by-race-and-sex" class="nav-link" data-scroll-target="#north-carolina-traffic-stop-search-rates-by-race-and-sex">North Carolina Traffic Stop Search Rates by Race and Sex</a></li>
-  <li><a href="#visualization-2" id="toc-visualization-2" class="nav-link" data-scroll-target="#visualization-2">Visualization 2</a></li>
+  <li><a href="#overall-north-carolina-traffic-stop-search-rates" id="toc-overall-north-carolina-traffic-stop-search-rates" class="nav-link" data-scroll-target="#overall-north-carolina-traffic-stop-search-rates">Overall North Carolina Traffic Stop Search Rates</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -644,12 +644,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="fu">position_dodge</span>(<span class="at">width =</span> <span class="fl">0.8</span>), <span class="at">width =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
 <span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> department) <span class="sc">+</span></span>
 <span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Traffic Stop Search Rates by Race and Recorded Sex"</span>,</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Charlotte, Durham, and Raleigh"</span>,</span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Stops Resulting in a Search (%)"</span>,</span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Recorded Race of Driver"</span></span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Traffic Stop Search Rates by Race and Sex"</span>,</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Stops Resulting in a Search (%)"</span>,</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Recorded Race of Driver"</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -659,9 +658,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
+<p>The visual above compares traffic stop search rates across different race and sex groups in three North Carolina cities: Charlotte, Durham, and Raleigh. Looking at the visual, we can see that in all three departments and race categories, the rate of traffic stops that result in search rates for male drivers are higher than those for female drivers. Additionally, Black and Hispanic male drivers have the highest recorded search rates across all three departments, with Black male search rates ranging from around 7-12% and Hispanic male search rates ranging from around 6-8%. On the other hand, Asian/Pacific Islander drivers have much lower search rates (around 1.5-3.5% across the three departments). Additionally, we can see that across the departments, the search rate for Black male drivers is higher in Charlotte (around 11%) and Durham (around 12%) than in Raleigh (around 7%). Ultimately, the visual shows us that there does seem to be a correlation between the race of a driver and the rate of traffic stops that result in stops in these North Carolina cities.</p>
 </section>
-<section id="visualization-2" class="level2">
-<h2 class="anchored" data-anchor-id="visualization-2">Visualization 2</h2>
+<section id="overall-north-carolina-traffic-stop-search-rates" class="level2">
+<h2 class="anchored" data-anchor-id="overall-north-carolina-traffic-stop-search-rates">Overall North Carolina Traffic Stop Search Rates</h2>
 <div class="cell">
 <details class="code-fold">
 <summary>Show the code</summary>
