@@ -8,9 +8,9 @@
 
 <meta name="author" content="Neha Dixit">
 <meta name="dcterms.date" content="2026-12-04">
-<meta name="description" content="Done entirely in SQL">
+<meta name="description" content="North Carolina Traffic Stop Search Rates Across Police Departments">
 
-<title>An Analysis on the Stanford Open Policing Project – Neha Dixit</title>
+<title>Analyzing Racial and Sex Differences in Traffic Stop Search Rates – Neha Dixit</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -359,7 +359,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <ul class="dropdown-menu" aria-labelledby="nav-menu-sql-analysis">    
         <li>
     <a class="dropdown-item" href="./sqlsopp.html">
- <span class="dropdown-text">An Analysis on the Stanford Open Policing Project</span></a>
+ <span class="dropdown-text">Analyzing Racial and Sex Differences in Traffic Stop Search Rates</span></a>
   </li>  
     </ul>
   </li>
@@ -389,6 +389,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#changes-in-stop-search-rates-from-2001-2015" id="toc-changes-in-stop-search-rates-from-2001-2015" class="nav-link" data-scroll-target="#changes-in-stop-search-rates-from-2001-2015">Changes in Stop Search Rates From 2001-2015</a></li>
   </ul></li>
   <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
     </div>
@@ -398,12 +399,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">An Analysis on the Stanford Open Policing Project</h1>
+<h1 class="title">Analyzing Racial and Sex Differences in Traffic Stop Search Rates</h1>
 </div>
 
 <div>
   <div class="description">
-    Done entirely in SQL
+    North Carolina Traffic Stop Search Rates Across Police Departments
   </div>
 </div>
 
@@ -454,8 +455,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <section id="introduction" class="level1">
 <h1>Introduction</h1>
-<p>Traffic stops are a common point of interaction between individuals and law enforcement. While not every traffic stop results in a search or arrest, looking at the relationship between traffic stops and subsequent searches can be helpful to determine whether specific demographic groups and locations are associated with a higher number of searches.</p>
-<p>To help understand the relationship between the public and the police, the Stanford Open Policing Project (SOPP), a research initiative at Stanford University, collects and publishes data on traffic-stop records from police departments and highway patrol agencies across the US. Thus, using the data provided by the SOPP, we can look at patterns in traffic stops from many different jurisdictions throughout the country.</p>
+<p>Traffic stops are a common point of interaction between individuals and law enforcement. While not every traffic stop results in a search or arrest, looking at the relationship between traffic stops and subsequent searches can be helpful to determine whether specific demographic groups and locations are associated with a higher rate of searches.</p>
+<p>To help understand the relationship between the public and the police, the Stanford Open Policing Project (SOPP), a research initiative at Stanford University, collects and publishes data on traffic-stop records from police departments and highway patrol agencies across the US. Thus, using the data provided by the SOPP (Pierson et al., 2020), we can look at patterns in traffic stops from many different jurisdictions throughout the country.</p>
 <p>In this project, I will be using SOPP data to analyze whether traffic stop search rates differ by the race and recorded sex of a driver. Specifically, I will be looking at three North Carolina cities: Charlotte, Durham, and Raleigh. Thus, the three datasets I am using for this project are: nc_charlotte_2020_04_01, nc_durham_2020_04_01, and nc_raleigh_2020_04_01.</p>
 </section>
 <section id="cleaning-the-datasets" class="level1">
@@ -525,7 +526,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 </div>
 </div>
-<p>From this table, we can see that the Charlotte dataset (nc_charlotte_2020_04_01) contains 1598453 total recorded stops, the Durham dataset (nc_durham_2020_04_01) contains 326024 recorded stops, and the Raleigh dataset (nc_raleigh_2020_04_01) contains 856400 stops. Additionally, the datasets record stops from January 1st, 2001 to December 31st, 2015. Thus, we have substantial data that we can use to look at the relationship between the rate of traffic stops and a driver’s race and sex.</p>
+<p>From this table, we can see that the Charlotte dataset (nc_charlotte_2020_04_01) contains 1598453 total recorded stops, the Durham dataset (nc_durham_2020_04_01) contains 326024 recorded stops, and the Raleigh dataset (nc_raleigh_2020_04_01) contains 856400 stops. Additionally, the datasets record stops from January 1st, 2001 to December 31st, 2015. For the next SQL chunks, I exclude any records with missing race or sex information, as well as records where the search outcome is not recorded as either a 0 or a 1. By doing this cleaning, we ensure that the search rates are calculated using only the stops with complete demographic information. However, because of this, the total number of stops used in these next analyses may differ from the overall stop counts I’ve reported here. Regardless, because of the high number of recorded stops for all three departments, even after exluding missing information, we should have substantial data that we can use to look at the relationship between the rate of traffic stops and a driver’s race and sex.</p>
 <p>Now, we can combine the information from the Charlotte, Durham, and Raleigh datasets to check whether traffic stop search rates differ by the race and sex of the driver. Using SQL, we can group the records by race and sex and calculate the total number of stops, searches, and the percentage of stops that resulted in a search for each department.</p>
 <div class="cell" data-output.var="race_sex_summary">
 <details class="code-fold">
@@ -656,9 +657,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
 <span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Traffic Stop Search Rates by Race and Sex"</span>,</span>
 <span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Stops Resulting in a Search (%)"</span>,</span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Recorded Race of Driver"</span></span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Recorded Race of Driver"</span>,</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"Recorded Sex of Driver"</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -697,13 +699,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>This visual compares the percentage of traffic stops that resulted in a search each year from 2001 to 2015 across three North Carolina police departments: Charlotte, Durham, and Raleigh. Looking at the visual, we can see that the search rates for all three departments fluctuated throughout this time span, and that the trends of search rates differed based on the department. For example, Charlotte experienced higher search rates in earlier years, with a search rate of around 8.5% from 2005-2007, before dropping to almost 4% by 2015. On the other hand, Durham’s search rates increased in early years and remained relatively high by 2015, with a search rate of around 7% in 2015. Lastly, Raleigh showed a general downwards trend in search rates after 2005, reaching a low of around 2.4% in 2011, before increasing to around almost 5% by the end of the period.</p>
+<p>This visual compares the percentage of traffic stops that resulted in a search each year from 2001 to 2015 across three North Carolina police departments: Charlotte, Durham, and Raleigh. Looking at the visual, we can see that the search rates for all three departments fluctuated throughout this time span, and that the trends of search rates differed based on the department. For example, Charlotte experienced higher search rates in earlier years, with a search rate of around 8.5% from 2005-2007, before dropping to almost 4% by 2015. On the other hand, Durham’s search rates increased in early years and remained relatively high by 2015, with a search rate of around 7% in 2015. Lastly, Raleigh showed a general downwards trend in search rates after 2005, reaching a low of around 2.4% in 2011, before increasing to around 5% by the end of the period.</p>
 </section>
 </section>
 <section id="conclusion" class="level1">
 <h1>Conclusion</h1>
-<p>In this project, I used data from the Stanford Open Policing Project to analyze whether traffic stop search rates differ by the race and recorded sex of a driver. I focsed on three North Carolina police departments: Charlotte, Durham, and Raleigh. My tables for the analysis were nc_charlotte_2020_04_01, nc_durham_2020_04_01, and nc_raleigh_2020_04_01. Using SQL, I cleaned and combined these three datasets, calculated the percentage of traffic stops that resulted in searches, and looked at how these rates differed by the race and sex of the drivers being stopped. Additionally, I analyzed how search rates changed over time from 2001 to 2015.</p>
+<p>In this project, I used data from the Stanford Open Policing Project to analyze whether traffic stop search rates differ by the race and recorded sex of a driver. I focused on three North Carolina police departments: Charlotte, Durham, and Raleigh. My tables for the analysis were nc_charlotte_2020_04_01, nc_durham_2020_04_01, and nc_raleigh_2020_04_01. Using SQL, I cleaned and combined these three datasets, calculated the percentage of traffic stops that resulted in searches, and looked at how these rates differed by the race and sex of the drivers being stopped. Additionally, I analyzed how search rates changed over time from 2001 to 2015.</p>
 <p>Based on the analysis above, there do appear to be differences in traffic stop search rates across racial and sex groups. In all three police departments, male drivers had higher search rates than female drivers across all racial groups. Additionally, Black and Hispanic male drivers had the highest search rates, while Asian/Pacific Islander individuals overall had lower search rates. The first visual therefore suggests that a driver’s race and sex are associated with differences in the likelihood that a traffic stop resulted in a search from 2001-2015. Furthermore, by looking at the second visual, we can see that while this association does seem to exist, overall search rates fluctuated considerably between 2001 and 2015, with different trends across the three police departments. Ultimately, this analysis highlights that while there are associations between search rates and the race and sex of a driver, it does not establish the reasons behind these differences or prove that causation between all the variables considered.</p>
+</section>
+<section id="references" class="level1">
+<h1>References</h1>
+<p>Pierson, E., Simoiu, C., Overgoor, J., Corbett-Davies, S., Jenson, D., Shoemaker, A., Ramachandran, V., Barghouty, P., Phillips, C., Shroff, R., &amp; Goel, S. (2020). A large-scale analysis of racial disparities in police stops across the United States. Nature Human Behaviour, 4, 736–745. https://doi.org/10.1038/s41562-020-0858-1</p>
 
 
 </section>
