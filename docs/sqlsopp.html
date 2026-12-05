@@ -386,8 +386,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#visualizing-our-data" id="toc-visualizing-our-data" class="nav-link" data-scroll-target="#visualizing-our-data">Visualizing our Data</a>
   <ul class="collapse">
   <li><a href="#north-carolina-traffic-stop-search-rates-by-race-and-sex" id="toc-north-carolina-traffic-stop-search-rates-by-race-and-sex" class="nav-link" data-scroll-target="#north-carolina-traffic-stop-search-rates-by-race-and-sex">North Carolina Traffic Stop Search Rates by Race and Sex</a></li>
-  <li><a href="#overall-north-carolina-traffic-stop-search-rates" id="toc-overall-north-carolina-traffic-stop-search-rates" class="nav-link" data-scroll-target="#overall-north-carolina-traffic-stop-search-rates">Overall North Carolina Traffic Stop Search Rates</a></li>
+  <li><a href="#changes-in-stop-search-rates-from-2001-2015" id="toc-changes-in-stop-search-rates-from-2001-2015" class="nav-link" data-scroll-target="#changes-in-stop-search-rates-from-2001-2015">Changes in Stop Search Rates From 2001-2015</a></li>
   </ul></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
   </ul>
 </nav>
     </div>
@@ -581,51 +582,60 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> department, race_group, sex_group;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>Finally, we can calculate the overall rate of traffic stops that lead to searches across Charlotte, Durham, and Raleigh, as well as the total number of searches and stops for each department.</p>
-<div class="cell" data-output.var="department_summary">
+<p>Finally, we can calculate the percentage of traffic stops that resulted in searches for each year from 2001-2015 across Charlotte, Durham, and Raleigh. By grouping these records by department and year, we can then look at how search rates have changed over time across these three police departments.</p>
+<div class="cell" data-output.var="yearly_summary">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Charlotte'</span> <span class="kw">AS</span> department,</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> total_stops,</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">SUM</span>(search_conducted) <span class="kw">AS</span> total_searches,</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ROUND</span>(<span class="dv">100</span> <span class="op">*</span> <span class="fu">AVG</span>(search_conducted), <span class="dv">2</span>) <span class="kw">AS</span> search_rate_pct</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> nc_charlotte_2020_04_01</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> subject_race <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> subject_race <span class="op">&lt;&gt;</span> <span class="st">''</span></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> subject_sex <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> subject_sex <span class="op">&lt;&gt;</span> <span class="st">''</span></span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> search_conducted <span class="kw">IN</span> (<span class="dv">0</span>, <span class="dv">1</span>)</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="kw">UNION</span></span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Durham'</span> <span class="kw">AS</span> department,</span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> total_stops,</span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">SUM</span>(search_conducted) <span class="kw">AS</span> total_searches,</span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ROUND</span>(<span class="dv">100</span> <span class="op">*</span> <span class="fu">AVG</span>(search_conducted), <span class="dv">2</span>) <span class="kw">AS</span> search_rate_pct</span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> nc_durham_2020_04_01</span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> subject_race <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span></span>
-<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> subject_race <span class="op">&lt;&gt;</span> <span class="st">''</span></span>
-<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> subject_sex <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span></span>
-<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> subject_sex <span class="op">&lt;&gt;</span> <span class="st">''</span></span>
-<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> search_conducted <span class="kw">IN</span> (<span class="dv">0</span>, <span class="dv">1</span>)</span>
-<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a><span class="kw">UNION</span></span>
-<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
-<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Raleigh'</span> <span class="kw">AS</span> department,</span>
-<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>    <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> total_stops,</span>
-<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>    <span class="fu">SUM</span>(search_conducted) <span class="kw">AS</span> total_searches,</span>
-<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ROUND</span>(<span class="dv">100</span> <span class="op">*</span> <span class="fu">AVG</span>(search_conducted), <span class="dv">2</span>) <span class="kw">AS</span> search_rate_pct</span>
-<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> nc_raleigh_2020_04_01</span>
-<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> subject_race <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span></span>
-<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> subject_race <span class="op">&lt;&gt;</span> <span class="st">''</span></span>
-<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> subject_sex <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span></span>
-<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> subject_sex <span class="op">&lt;&gt;</span> <span class="st">''</span></span>
-<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> search_conducted <span class="kw">IN</span> (<span class="dv">0</span>, <span class="dv">1</span>)</span>
-<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> search_rate_pct <span class="kw">DESC</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">YEAR</span>(<span class="dt">date</span>) <span class="kw">AS</span> stop_year,</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> total_stops,</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">SUM</span>(search_conducted) <span class="kw">AS</span> total_searches,</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ROUND</span>(<span class="dv">100</span> <span class="op">*</span> <span class="fu">AVG</span>(search_conducted), <span class="dv">2</span>) <span class="kw">AS</span> search_rate_pct</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> nc_charlotte_2020_04_01</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> <span class="dt">date</span> <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> subject_race <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> subject_race <span class="op">&lt;&gt;</span> <span class="st">''</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> subject_sex <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> subject_sex <span class="op">&lt;&gt;</span> <span class="st">''</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> search_conducted <span class="kw">IN</span> (<span class="dv">0</span>, <span class="dv">1</span>)</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> <span class="dt">YEAR</span>(<span class="dt">date</span>)</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="kw">UNION</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Durham'</span> <span class="kw">AS</span> department,</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>    <span class="dt">YEAR</span>(<span class="dt">date</span>) <span class="kw">AS</span> stop_year,</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>    <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> total_stops,</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>    <span class="fu">SUM</span>(search_conducted) <span class="kw">AS</span> total_searches,</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ROUND</span>(<span class="dv">100</span> <span class="op">*</span> <span class="fu">AVG</span>(search_conducted), <span class="dv">2</span>) <span class="kw">AS</span> search_rate_pct</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> nc_durham_2020_04_01</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> <span class="dt">date</span> <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> subject_race <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> subject_race <span class="op">&lt;&gt;</span> <span class="st">''</span></span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> subject_sex <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> subject_sex <span class="op">&lt;&gt;</span> <span class="st">''</span></span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> search_conducted <span class="kw">IN</span> (<span class="dv">0</span>, <span class="dv">1</span>)</span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> <span class="dt">YEAR</span>(<span class="dt">date</span>)</span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a><span class="kw">UNION</span></span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Raleigh'</span> <span class="kw">AS</span> department,</span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>    <span class="dt">YEAR</span>(<span class="dt">date</span>) <span class="kw">AS</span> stop_year,</span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>    <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> total_stops,</span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a>    <span class="fu">SUM</span>(search_conducted) <span class="kw">AS</span> total_searches,</span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ROUND</span>(<span class="dv">100</span> <span class="op">*</span> <span class="fu">AVG</span>(search_conducted), <span class="dv">2</span>) <span class="kw">AS</span> search_rate_pct</span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> nc_raleigh_2020_04_01</span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> <span class="dt">date</span> <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> subject_race <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> subject_race <span class="op">&lt;&gt;</span> <span class="st">''</span></span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> subject_sex <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> subject_sex <span class="op">&lt;&gt;</span> <span class="st">''</span></span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> search_conducted <span class="kw">IN</span> (<span class="dv">0</span>, <span class="dv">1</span>)</span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> <span class="dt">YEAR</span>(<span class="dt">date</span>)</span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> department, stop_year;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -658,32 +668,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>The visual above compares traffic stop search rates across different race and sex groups in three North Carolina cities: Charlotte, Durham, and Raleigh. Looking at the visual, we can see that in all three departments and race categories, the rate of traffic stops that result in search rates for male drivers are higher than those for female drivers. Additionally, Black and Hispanic male drivers have the highest recorded search rates across all three departments, with Black male search rates ranging from around 7-12% and Hispanic male search rates ranging from around 6-8%. On the other hand, Asian/Pacific Islander drivers have much lower search rates (around 1.5-3.5% across the three departments). Additionally, we can see that across the departments, the search rate for Black male drivers is higher in Charlotte (around 11%) and Durham (around 12%) than in Raleigh (around 7%). Ultimately, the visual shows us that there does seem to be a correlation between the race of a driver and the rate of traffic stops that result in stops in these North Carolina cities.</p>
+<p>The visual above compares traffic stop search rates across different race and sex groups in three North Carolina cities: Charlotte, Durham, and Raleigh. Looking at the visual, we can see that in all three departments and race categories, the rate of traffic stops that result in search rates for male drivers are higher than those for female drivers. Additionally, Black and Hispanic male drivers have the highest recorded search rates across all three departments, with Black male search rates ranging from around 7-12% and Hispanic male search rates ranging from around 6-8%. On the other hand, Asian/Pacific Islander drivers have much lower search rates (around 1.5-3.5% across the three departments). Additionally, we can see that across the departments, the search rate for Black male drivers is higher in Charlotte (around 11%) and Durham (around 12%) than in Raleigh (around 7%). Ultimately, the visual shows us that there does seem to be an association between the race of a driver and the rate of traffic stops that result in stops in these North Carolina cities.</p>
 </section>
-<section id="overall-north-carolina-traffic-stop-search-rates" class="level2">
-<h2 class="anchored" data-anchor-id="overall-north-carolina-traffic-stop-search-rates">Overall North Carolina Traffic Stop Search Rates</h2>
+<section id="changes-in-stop-search-rates-from-2001-2015" class="level2">
+<h2 class="anchored" data-anchor-id="changes-in-stop-search-rates-from-2001-2015">Changes in Stop Search Rates From 2001-2015</h2>
 <div class="cell">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  department_summary,</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">aes</span>(</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="fu">reorder</span>(department, search_rate_pct),</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> search_rate_pct</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span></span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Overall Traffic Stop Search Rates by Department"</span>,</span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Charlotte, Durham, and Raleigh"</span>,</span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Police department"</span>,</span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Stops resulting in a search (%)"</span>,</span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Source: Stanford Open Policing Project. Only records with nonmissing race, sex, and search status are included."</span></span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
-<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
-<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>)</span>
-<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  yearly_summary,</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">aes</span>(<span class="at">x =</span> stop_year, <span class="at">y =</span> search_rate_pct, <span class="at">color =</span> department, <span class="at">group =</span> department)) <span class="sc">+</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Changes in Traffic Stop Search Rates Over Time"</span>,</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Charlotte, Durham, and Raleigh, 2001–2015"</span>,</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Year"</span>,</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Stops resulting in a search (%)"</span>,</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"Police department"</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -693,9 +697,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-
-
+<p>This visual compares the percentage of traffic stops that resulted in a search each year from 2001 to 2015 across three North Carolina police departments: Charlotte, Durham, and Raleigh. Looking at the visual, we can see that the search rates for all three departments fluctuated throughout this time span, and that the trends of search rates differed based on the department. For example, Charlotte experienced higher search rates in earlier years, with a search rate of around 8.5% from 2005-2007, before dropping to almost 4% by 2015. On the other hand, Durham’s search rates increased in early years and remained relatively high by 2015, with a search rate of around 7% in 2015. Lastly, Raleigh showed a general downwards trend in search rates after 2005, reaching a low of around 2.4% in 2011, before increasing to around almost 5% by the end of the period.</p>
 </section>
+</section>
+<section id="conclusion" class="level1">
+<h1>Conclusion</h1>
+<p>In this project, I used data from the Stanford Open Policing Project to analyze whether traffic stop search rates differ by the race and recorded sex of a driver. I focsed on three North Carolina police departments: Charlotte, Durham, and Raleigh. My tables for the analysis were nc_charlotte_2020_04_01, nc_durham_2020_04_01, and nc_raleigh_2020_04_01. Using SQL, I cleaned and combined these three datasets, calculated the percentage of traffic stops that resulted in searches, and looked at how these rates differed by the race and sex of the drivers being stopped. Additionally, I analyzed how search rates changed over time from 2001 to 2015.</p>
+<p>Based on the analysis above, there do appear to be differences in traffic stop search rates across racial and sex groups. In all three police departments, male drivers had higher search rates than female drivers across all racial groups. Additionally, Black and Hispanic male drivers had the highest search rates, while Asian/Pacific Islander individuals overall had lower search rates. The first visual therefore suggests that a driver’s race and sex are associated with differences in the likelihood that a traffic stop resulted in a search from 2001-2015. Furthermore, by looking at the second visual, we can see that while this association does seem to exist, overall search rates fluctuated considerably between 2001 and 2015, with different trends across the three police departments. Ultimately, this analysis highlights that while there are associations between search rates and the race and sex of a driver, it does not establish the reasons behind these differences or prove that causation between all the variables considered.</p>
+
+
 </section>
 
 </main> <!-- /main -->

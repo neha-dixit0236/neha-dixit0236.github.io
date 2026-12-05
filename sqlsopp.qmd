@@ -142,54 +142,63 @@ ORDER BY department, race_group, sex_group;
 
 
 
-Finally, we can calculate the overall rate of traffic stops that lead to searches across Charlotte, Durham, and Raleigh, as well as the total number of searches and stops for each department.
+Finally, we can calculate the percentage of traffic stops that resulted in searches for each year from 2001-2015 across Charlotte, Durham, and Raleigh. By grouping these records by department and year, we can then look at how search rates have changed over time across these three police departments.
 
 ```{sql}
 --| connection: con_traffic
 --| max.print: -1
---| output.var: department_summary
+--| output.var: yearly_summary
 
 SELECT
     'Charlotte' AS department,
+    YEAR(date) AS stop_year,
     COUNT(*) AS total_stops,
     SUM(search_conducted) AS total_searches,
     ROUND(100 * AVG(search_conducted), 2) AS search_rate_pct
 FROM nc_charlotte_2020_04_01
-WHERE subject_race IS NOT NULL
+WHERE date IS NOT NULL
+  AND subject_race IS NOT NULL
   AND subject_race <> ''
   AND subject_sex IS NOT NULL
   AND subject_sex <> ''
   AND search_conducted IN (0, 1)
+GROUP BY YEAR(date)
 
 UNION
 
 SELECT
     'Durham' AS department,
+    YEAR(date) AS stop_year,
     COUNT(*) AS total_stops,
     SUM(search_conducted) AS total_searches,
     ROUND(100 * AVG(search_conducted), 2) AS search_rate_pct
 FROM nc_durham_2020_04_01
-WHERE subject_race IS NOT NULL
+WHERE date IS NOT NULL
+  AND subject_race IS NOT NULL
   AND subject_race <> ''
   AND subject_sex IS NOT NULL
   AND subject_sex <> ''
   AND search_conducted IN (0, 1)
+GROUP BY YEAR(date)
 
 UNION
 
 SELECT
     'Raleigh' AS department,
+    YEAR(date) AS stop_year,
     COUNT(*) AS total_stops,
     SUM(search_conducted) AS total_searches,
     ROUND(100 * AVG(search_conducted), 2) AS search_rate_pct
 FROM nc_raleigh_2020_04_01
-WHERE subject_race IS NOT NULL
+WHERE date IS NOT NULL
+  AND subject_race IS NOT NULL
   AND subject_race <> ''
   AND subject_sex IS NOT NULL
   AND subject_sex <> ''
   AND search_conducted IN (0, 1)
+GROUP BY YEAR(date)
 
-ORDER BY search_rate_pct DESC;
+ORDER BY department, stop_year;
 ```
 
 
@@ -217,29 +226,30 @@ ggplot(
 The visual above compares traffic stop search rates across different race and sex groups in three North Carolina cities: Charlotte, Durham, and Raleigh. Looking at the visual, we can see that in all three departments and race categories, the rate of traffic stops that result in search rates for male drivers are higher than those for female drivers. Additionally, Black and Hispanic male drivers have the highest recorded search rates across all three departments, with Black male search rates ranging from around 7-12% and Hispanic male search rates ranging from around 6-8%. On the other hand, Asian/Pacific Islander drivers have much lower search rates (around 1.5-3.5% across the three departments). Additionally, we can see that across the departments, the search rate for Black male drivers is higher in Charlotte (around 11%) and Durham (around 12%) than in Raleigh (around 7%). Ultimately, the visual shows us that there does seem to be an association between the race of a driver and the rate of traffic stops that result in stops in these North Carolina cities.
 
 
-## Overall North Carolina Traffic Stop Search Rates
+## Changes in Stop Search Rates From 2001-2015
 
 ```{r}
 ggplot(
-  department_summary,
-  aes(
-    x = reorder(department, search_rate_pct),
-    y = search_rate_pct
-  )
-) +
-  geom_col() +
+  yearly_summary,
+  aes(x = stop_year, y = search_rate_pct, color = department, group = department)) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 2) +
   labs(
-    title = "Overall Traffic Stop Search Rates by Department",
-    subtitle = "Charlotte, Durham, and Raleigh",
-    x = "Police department",
+    title = "Changes in Traffic Stop Search Rates Over Time",
+    subtitle = "Charlotte, Durham, and Raleigh, 2001–2015",
+    x = "Year",
     y = "Stops resulting in a search (%)",
-    caption = "Source: Stanford Open Policing Project. Only records with nonmissing race, sex, and search status are included."
+    color = "Police department"
   ) +
-  theme_minimal() +
-  theme(
-    plot.title = element_text(face = "bold")
-  )
+  theme_minimal()
 ```
 
+This visual compares the percentage of traffic stops that resulted in a search each year from 2001 to 2015 across three North Carolina police departments: Charlotte, Durham, and Raleigh. Looking at the visual, we can see that the search rates for all three departments fluctuated throughout this time span, and that the trends of search rates differed based on the department. For example, Charlotte experienced higher search rates in earlier years, with a search rate of around 8.5% from 2005-2007, before dropping to almost 4% by 2015. On the other hand, Durham's search rates increased in early years and remained relatively high by 2015, with a search rate of around 7% in 2015. Lastly, Raleigh showed a general downwards trend in search rates after 2005, reaching a low of around 2.4% in 2011, before increasing to around almost 5% by the end of the period.
 
+
+# Conclusion
+
+In this project, I used data from the Stanford Open Policing Project to analyze whether traffic stop search rates differ by the race and recorded sex of a driver. I focsed on three North Carolina police departments: Charlotte, Durham, and Raleigh. My tables for the analysis were nc_charlotte_2020_04_01, nc_durham_2020_04_01, and nc_raleigh_2020_04_01. Using SQL, I cleaned and combined these three datasets, calculated the percentage of traffic stops that resulted in searches, and looked at how these rates differed by the race and sex of the drivers being stopped. Additionally, I analyzed how search rates changed over time from 2001 to 2015.
+
+Based on the analysis above, there do appear to be differences in traffic stop search rates across racial and sex groups. In all three police departments, male drivers had higher search rates than female drivers across all racial groups. Additionally, Black and Hispanic male drivers had the highest search rates, while Asian/Pacific Islander individuals overall had lower search rates. The first visual therefore suggests that a driver's race and sex are associated with differences in the likelihood that a traffic stop resulted in a search from 2001-2015. Furthermore, by looking at the second visual, we can see that while this association does seem to exist, overall search rates fluctuated considerably between 2001 and 2015, with different trends across the three police departments. Ultimately, this analysis highlights that while there are associations between search rates and the race and sex of a driver, it does not establish the reasons behind these differences or prove that causation between all the variables considered.
 
