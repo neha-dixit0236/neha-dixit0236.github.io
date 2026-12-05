@@ -37,21 +37,15 @@ con_traffic <- DBI::dbConnect(
 
 # Introduction
 
-General notes:
+Traffic stops are a common point of interaction between individuals and law enforcement. While not every traffic stop results in a search or arrest, looking at the relationship between traffic stops and subsequent searches can be helpful to determine whether specific demographic groups and locations are associated with a higher number of searches.
 
-- talk about traffic stops in general
-- Talk about what SOPP even is
-- Zoom in on what i'm doing -> my question, how i'm going to go about doing it (looking at the datasets, etc) and the plots and stuff
-- Also talk about the fact that I am focusing on North Carolina (give a reason for this?)
+To help understand the relationship between the public and the police, the Stanford Open Policing Project (SOPP), a research initiative at Stanford University, collects and publishes data on traffic-stop records from police departments and highway patrol agencies across the US. Thus, using the data provided by the SOPP, we can look at patterns in traffic stops from many different jurisdictions throughout the country.
 
-In this project, I will be looking at the Stanford Open Policing Project dataset. Specifically, I will be answering the question: Do traffic-stop search rates differ by the race and recorded sex of the driver across three North Carolina police datasets
-
-Traffic stops are a frequent way that individuals interact with law enforcement. Thus, in this project, I will be looking at whether the percentage of traffic stops that result in a search/arrest differs across variuos racial groups and sex. For this analysis, I will use three North Carolina datasets fro the Stanford Open Policing Project: Charlotte, Durham, and Raleigh. First, I will combine the records using SQL. Then, I will calculate search rates by race, sex, and department to compare patterns across the three locations.
-
-FIX THIS INTRO!!!!!!
+In this project, I will be using SOPP data to analyze whether traffic stop search rates differ by the race and recorded sex of a driver. Specifically, I will be looking at three North Carolina cities: Charlotte, Durham, and Raleigh. Thus, the three datasets I am using for this project are: nc_charlotte_2020_04_01, nc_durham_2020_04_01, and nc_raleigh_2020_04_01. 
 
 
-# SQL Stuff
+
+# Cleaning the Datasets
 
 First, let's check the number of records and date coverage for each table.
 
