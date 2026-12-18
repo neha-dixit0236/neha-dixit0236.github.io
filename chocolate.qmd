@@ -21,7 +21,7 @@ chocolate <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/
 
 # Introduction
 
-Chocolate is one of the most popular sweet treats worldwide, with the global chocolate market valued at approximately $127 billion in 2025 (Grand View Research, 2026). One of the most common forms of chocolate is the chocolate bar, which comes in hundreds of different varieties. Chocolate manufacturers, in hopes of differentiating their products, will make chocolate bars with very different ingredients, cocoa percentages, and beans from all over the world. With so much variety, many chocolate connoisseurs focus on the ingredient lists in chocolate bars, often arguing that chocolate bars with fewer ingredients have a better flavor profile.
+Chocolate is one of the most popular sweet treats worldwide, with the global chocolate market valued at approximately $127 billion in 2025 (Grand View Research, 2026). One of the most common forms of chocolate is the chocolate bar, which comes in thousands of different varieties. Chocolate manufacturers, in hopes of differentiating their products, will make chocolate bars with very different ingredients, cocoa percentages, and beans from all over the world. With so much variety, many chocolate connoisseurs focus on the ingredient lists in chocolate bars, often arguing that chocolate bars with fewer ingredients have a better flavor profile.
 
 For this analysis, we will be looking into whether the number of ingredients in a chocolate bar is associated with a change in the overall rating of the chocolate bar. Specifically, we will be looking at the correlation between the number of ingredients in a chocolate bar and the overall rating for that chocolate bar.
 
@@ -56,12 +56,9 @@ Before starting our simulation, we should first visualize the relationship betwe
 
 ```{r}
 chocolate_two |>
-    group_by(num_ingredients) |>
-    summarize(
-        mean_rating = mean(rating, na.rm = TRUE)) |>
-    ggplot(aes(x = num_ingredients, y = mean_rating)) + 
-    geom_col(fill = "chocolate") +
-    labs(
+  ggplot(aes(x = factor(num_ingredients), y = rating)) +
+  geom_boxplot() +
+  labs(
         title = "Number of Chocolate Ingredients vs Average Ratings",
         x = "Number of Ingredients in the Chocolate Bar",
         y = "Average Rating"
@@ -69,7 +66,9 @@ chocolate_two |>
     theme_minimal()
 ```
 
-From the plot, we can see that the average ratings range from approximately 2.95 to 3.30, with chocolate bars containing 3 ingredients having the highest average rating. At first glance, this could suggest that chocolate bars with three ingredients are associated with higher ratings. However, the differences between these averages are relatively small, meaning we cannot make this conclusion. Additionally, this plot does not tell us whether these differences are statistically significant or whether they are due to random variation.
+From the boxplot, we can see that there doesn't appear to be a strong trend between the number of ingredients in a chocolate bar and the distribution of ratings chocolate bars with that number of ingredients receive. The boxplots highlight that the ratings for chocolate bars with 1 and 6 ingredients are more closely clustered around their medians (a smaller interquartile range) and contain fewer outliers, while chocolate bars with 2 through 5 ratings have the highest interquartile range, indicating more mixed opinions about chocolates with these numbers of ingredients.
+
+Additinally, the median ratings for chocolate bars fluctuate, ranging from around 2.75 for chocolate bars with 6 ingredients to around 3.25 for chocolates with 2 or 3 ingredients. Since chocolates with 2 and 3 ingredients have the highest median rating, as well as a smaller interquartile range than those with 4 or 5 ingredients, a first glance at this visual might suggest that chocolate bars with 2 or 3 ingredients are associated with higher ratings. However, the differences between the median ratings for all numbers of ingredients is small, meaning this cannot be a definitive conclusion. Furthermore, this plot does not tell us whether the differences in these medians are statistically significant or whether they are due to random variation.
 
 Because of this, we will use a simulation (specifically, a permutation test) to test whether our data provides sufficient evidence of a relationship between the number of ingredients in a chocolate bar and its rating.
 
