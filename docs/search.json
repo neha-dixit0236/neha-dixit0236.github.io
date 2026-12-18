@@ -247,15 +247,29 @@
   {
     "objectID": "presentation.html#first-slide",
     "href": "presentation.html#first-slide",
-    "title": "Data Science Ethics Presentation",
+    "title": "Data Ethics: Privacy and the Risk of De-Anonymization",
     "section": "First Slide",
     "text": "First Slide\n\nPoint A\nPoint B"
   },
   {
     "objectID": "presentation.html#second-slide",
     "href": "presentation.html#second-slide",
-    "title": "Data Science Ethics Presentation",
+    "title": "Data Ethics: Privacy and the Risk of De-Anonymization",
     "section": "Second Slide",
     "text": "Second Slide\nMore details here."
+  },
+  {
+    "objectID": "presentation.html",
+    "href": "presentation.html",
+    "title": "Data Ethics: Privacy and the Risk of De-Anonymization",
+    "section": "",
+    "text": "Point A\nPoint B"
+  },
+  {
+    "objectID": "presentation.html#introduction",
+    "href": "presentation.html#introduction",
+    "title": "Data Ethics: Privacy and the Risk of De-Anonymization",
+    "section": "Introduction",
+    "text": "Introduction\n\nNYC officials released dataset with 173 million taxi trips\nLicense plates not properly anonymized"
   }
 ]

@@ -1,5 +1,5 @@
 ---
-title: "Data Science Ethics Presentation"
+title: "Data Ethics: Privacy and the Risk of De-Anonymization"
 author: "Neha Dixit"
 subtitle: "December 18th, 2026"
 format:
@@ -15,11 +15,17 @@ execute:
 ---
 
 
-## First Slide
+## Introduction
 
-- Point A
-- Point B
+- NYC officials released dataset with 173 million taxi trips
+- The entire dataset was de-anonymized in 2 hours
 
-## Second Slide
+![](taxi.jpg){.absolute bottom=20 left=50% width="500" style="transform: translateX(-50%);"}
 
-More details here.
+## MD5 Hashing Algorithm
+
+- Hash functions are deterministic
+- 
+
+## Issues with De-Anonymization
+- 
