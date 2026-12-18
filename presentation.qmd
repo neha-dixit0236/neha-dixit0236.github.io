@@ -17,15 +17,33 @@ execute:
 
 ## Introduction
 
-- NYC officials released dataset with 173 million taxi trips
-- The entire dataset was de-anonymized in 2 hours
+- 173 million taxi trips released by NYC in 2014
+- Vulnerability: Dataset de-anonymized in under 2 hours
 
 ![](taxi.jpg){.absolute bottom=20 left=50% width="500" style="transform: translateX(-50%);"}
 
+
 ## MD5 Hashing Algorithm
 
-- Hash functions are deterministic
-- 
+- Deterministic: Same input, same output
+- Vulnerable when inputs have predictable patterns
+
+![](hashing_diagram.png){.absolute bottom=20 left=50% width="600" style="transform: translateX(-50%);"}
+
 
 ## Issues with De-Anonymization
-- 
+- Privacy violations without informed consent
+- Security risks from exposed travel patterns
+
+![](taxi_celebrities.png){.absolute bottom=20 left=50% width="600" style="transform: translateX(-50%);"}
+
+
+## Why does this Matter?
+- Public benefit vs. privacy concerns
+- Ethical obligations of officials/organizations
+
+
+## References to Pictures
+1. Photo by TimeOut NewYork: https://www.timeout.com/newyork/news/youre-not-dreamingits-impossible-to-find-a-cab-in-nyc-right-now-061521
+2. Photo by Freddie: https://medium.com/@fred91101/securing-passwords-in-python-a-beginner-friendly-sha-256-hasher-2dcc8ee445f1 
+3. Photo by Anthony Tockar: https://www.gawkerarchives.com/the-public-nyc-taxicab-database-that-accidentally-track-1646724546 

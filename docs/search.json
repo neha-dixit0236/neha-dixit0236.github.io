@@ -263,13 +263,41 @@
     "href": "presentation.html",
     "title": "Data Ethics: Privacy and the Risk of De-Anonymization",
     "section": "",
-    "text": "Point A\nPoint B"
+    "text": "NYC officials released dataset with 173 million taxi trips\nThe entire dataset was de-anonymized in 2 hours"
   },
   {
     "objectID": "presentation.html#introduction",
     "href": "presentation.html#introduction",
     "title": "Data Ethics: Privacy and the Risk of De-Anonymization",
     "section": "Introduction",
-    "text": "Introduction\n\nNYC officials released dataset with 173 million taxi trips\nLicense plates not properly anonymized"
+    "text": "Introduction\n\n173 million taxi trips released by NYC in 2014\nVulnerability: Dataset de-anonymized in under 2 hours"
+  },
+  {
+    "objectID": "presentation.html#md5-hashing-algorithm",
+    "href": "presentation.html#md5-hashing-algorithm",
+    "title": "Data Ethics: Privacy and the Risk of De-Anonymization",
+    "section": "MD5 Hashing Algorithm",
+    "text": "MD5 Hashing Algorithm\n\nDeterministic: Same input, same output\nVulnerable when inputs have predictable patterns"
+  },
+  {
+    "objectID": "presentation.html#issues-with-de-anonymization",
+    "href": "presentation.html#issues-with-de-anonymization",
+    "title": "Data Ethics: Privacy and the Risk of De-Anonymization",
+    "section": "Issues with De-Anonymization",
+    "text": "Issues with De-Anonymization\n\nPrivacy violations without informed consent\nSecurity risks from exposed travel patterns"
+  },
+  {
+    "objectID": "presentation.html#references-to-pictures",
+    "href": "presentation.html#references-to-pictures",
+    "title": "Data Ethics: Privacy and the Risk of De-Anonymization",
+    "section": "References to Pictures",
+    "text": "References to Pictures\n\nPhoto by TimeOut NewYork: https://www.timeout.com/newyork/news/youre-not-dreamingits-impossible-to-find-a-cab-in-nyc-right-now-061521\nPhoto by Freddie: https://medium.com/@fred91101/securing-passwords-in-python-a-beginner-friendly-sha-256-hasher-2dcc8ee445f1\nPhoto by Anthony Tockar: https://www.gawkerarchives.com/the-public-nyc-taxicab-database-that-accidentally-track-1646724546"
+  },
+  {
+    "objectID": "presentation.html#why-does-this-matter",
+    "href": "presentation.html#why-does-this-matter",
+    "title": "Data Ethics: Privacy and the Risk of De-Anonymization",
+    "section": "Why does this Matter?",
+    "text": "Why does this Matter?\n\nPublic benefit vs. privacy concerns\nEthical obligations of officials/organizations"
   }
 ]
