@@ -1,19 +1,22 @@
-my readme!
+# Data Science Portfolio
+## Author: Neha Dixit
 
-at some point this will be filled in
+### Overview
+This website showcases five data science prjects completed over the semester. Using a variety of datasets, these projects use various data analsyis techniques, statistical methods, and data visualizations to explore a variety of datasets. My emphasis throughout these projects is to focus on one or more aspects of the data science process: data acquisition, data exploration, data visualization, data conclusions, and data communication.
 
+Throughout these projects, I worked in R and SQL to clean, organize, and analyze data in a digestible way. My projects span a variety of topics, from food and entertainment to statistical analysis, data privacy, and racial and sex differences in traffic stop searches. Below is a more detailed description of the indiviual projects on my website:
 
-Outline:
-- DATA SCIENCE PROJECT as the title (or something like this)
-- overview: this website showcases 5 data science projects completed over the semester. Using a variety of datasets, these projects feature different data analysis techniques, from permutation simulations, data visualizations, a consideration of data ethics, and an intro to SQL.
+### Projects
+1. **Cheese and Edible Plants Tidy Analysis:** This project explores two TidyTuesday datasets using data wrangling and visualizations to identify patterns in cheese rind types and edible plant water requirements.
 
-Throughout these projects, I worked in R and SQL to complete/make projects that address all 5 steps of the data process (data acquisition, visualization, etc). My projects span a variety of topics, from food, to entertainment, to racial injustices, to the concerns of de-anonymized data.
+2. **Netflix Title Analysis:** This project looks at how the most frequently used words in Netflix titles vary across genres and investigates changes in pandemic-related vocabulary before and during COVID-19.
 
-Below is a more detailed description of my projects
+3. **Chocolate Bar Ingredients and Ratings:** In this project, I create a permutation test using the Pearson's correlation coefficient to examine the relationship between the number of ingredients in a chocolate bar and the bar's overall rating.
 
-Project descriptions:
-- Project 1: For my first project, I conducted a tidy analysis of two datasets: a database of cheeses, and a database of edible plants. For each dataset, I constructed a visualization that helped highlight some aspect of the data and described it. To construct the visualization, I used data wrangling verbs (step 3 of data stuff?)
+4. **NYC Taxi Data Ethics:** This project analyzes the privacy risks that occur with poorly anonymized data. Specifically, I look at the 2013 New York City taxi trip dataset, focusing on the ethical responsibilities organizations have when releasing sensitive data to the public.
 
-- Project 2: Netflix Title Analysis - Looks at what words are used most frequently in movie titles, both in general, and then during and after the COVID 19 pandemic
+5. **North Carolina Traffic Stop Search Rates:** For this project, I used data form the Stanford Open Policing Project and SQL to look at differences in traffic stop search rates across racial and sex groups in Charlotte, Durham, and Raleigh, North Carolina.
 
+### Website
+Here is my website with all five projects: https://neha-dixit0236.github.io/
 
