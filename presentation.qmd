@@ -42,8 +42,11 @@ execute:
 - Public benefit vs. privacy concerns
 - Ethical obligations of officials/organizations
 
+![](Chris_Whong_Taxi_Viz.png){.absolute bottom=20 left=50% width="800" style="transform: translateX(-50%);"}
+
 
 ## References to Pictures
 1. Photo by TimeOut NewYork: https://www.timeout.com/newyork/news/youre-not-dreamingits-impossible-to-find-a-cab-in-nyc-right-now-061521
 2. Photo by Freddie: https://medium.com/@fred91101/securing-passwords-in-python-a-beginner-friendly-sha-256-hasher-2dcc8ee445f1 
 3. Photo by Anthony Tockar: https://www.gawkerarchives.com/the-public-nyc-taxicab-database-that-accidentally-track-1646724546 
+4. Photo taken from Chris Whong's visualization: https://chriswhong.github.io/nyctaxi/
