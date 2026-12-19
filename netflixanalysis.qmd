@@ -15,7 +15,6 @@ execute:
 
 ```{r}
 library(tidyverse)
-
 netflix_titles <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2021/2021-04-20/netflix_titles.csv')
 ```
 
@@ -27,7 +26,6 @@ Movie and TV show titles are the first things users look at when trying to decid
 My first visualization explores the most frequent words that appear in titles across genres. Specifically, I am looking at 14 genres: Action, Comedy, Drama, Horror, Romance, Sci-Fi & Fantasy, Thriller, Mystery, Documentaries, Musical, Crime, Family, International, and Miscellaneous.
 
 Next, I will look at how title vocabulary changed before and during Covid-19. Specifically, I want to see whether words that center around disease, death, isolation, and other pandemic-related imagery were more common in movie titles during Covid as opposed to before.
-
 
 
 # About the Data
@@ -42,6 +40,35 @@ The dataset was also uploaded to Kaggle by Shivam Bansal. Here is the link to th
 This dataset comes from Kaggle and was uploaded to the website by Shivam Bansal. The dataset consists of movies and TV shows available on Netflix as of 2020. Additionally, the dataset has been collected from Flixable, a third-party Netflix search engine.
 
 This database contains information on 7787 movies/TV shows on Netflix, from each show's title to their cast, rating, and release date.
+
+# Exploring the Netflix Dataset
+
+Before looking at the words used in Netflix titles, let's gain a better understanding of the dataset itself. Specifically, we will look at how the number of movies and TV shows varied across release years.
+
+```{r}
+#| label: fig-release-years
+#| fig-cap: "Number of Netflix movies and TV shows by release year."
+#| fig-alt: "Bar chart showing the number of Netflix movies and TV shows for each release year. The bars are separated by title type."
+
+# counting the number of movies and TV shows released each year
+release_year_counts <- netflix_titles |>
+    filter(!is.na(release_year), !is.na(type)) |>
+    count(release_year, type)
+
+# plotting the number of titles by release year
+ggplot(release_year_counts, aes(x = release_year, y = n, fill = type)) +
+    geom_col() +
+    labs(
+        title = "Netflix Titles by Release Year",
+        x = "Release Year",
+        y = "Number of Titles",
+        fill = "Title Type"
+    ) +
+    theme_minimal()
+```
+
+From our visual, we can see that the vast majority of movies and TV shows in this dataset were released in the 200s. Additionally, the fill colors in this bar chart show us that this database contains many more movies than TV shows. Ultimately, this graph serves to provide some context for the data in this dataset and helps show how the titles in the dataset are distributed across different time periods. We can now use this context to find more interesting results from the data.
+
 
 # Data Analysis
 
@@ -87,19 +114,46 @@ cleaned_titles <- cleaned_titles |>
 
 
 
-## Visualization 1
+## The Most Common Words Across Netflix Genres
+
+Movie and TV show titles are often created to give clues about the themes, tones, and plot associated with them in order to draw their audiences in. Since different genres tend to focus on different types of stories, certain words may appear more frequently in the titles of specific genres. For example, we would expect crime-related titles to contain more words associated with violence or mystery than rom-coms, whose titles might instead contain words associated with relationships and love. Thus, for the first part of our Netflix analysis, we will identify the three most frequently occurring words within each genre to explore how title vocabulary differs across genres and whether certain words appear more frequently in some genres compared to others.
 
 ```{r}
+#| label: fig-genre-words
+#| fig-cap: "The three most frequently occurring words in Netflix titles across 14 genres."
+#| fig-alt: "Faceted bar chart showing the three most frequent words in Netflix titles for each of 14 genres. Each genre has its own panel, with bar lengths representing the frequency of each word."
+# loading the tidytext package
+library(tidytext)
 
-#filler words that need to be excluded
-stop_words <- c("the", "and", "for", "with", "you", "your", "are", "was", "but", "not", "from", "this", "that", "his", "her", "its", "our", "out", "one", "two", "of", "in", "to", "my", "la", "el", "on", "de", "be")
-
-#splitting the titles into individual words and cleaning them up
-title_words <- cleaned_titles |>
-    separate_rows(title, sep = "\\s+") |> #regex 1
-    mutate(word = str_to_lower(title), word = str_replace_all(word, "[^a-z]", "")) |> #3rd string function! and 2nd regex
-    filter(str_detect(title, "(?<![A-Za-z])[A-Za-z]{2,}(?![A-Za-z])"), word != "", !word %in% stop_words #regex 3 and lookaround!
+# creating a stop-word dataset
+my_stop_words <- tibble(
+    word = c(
+        "the", "and", "for", "with", "you", "your", "are", "was",
+        "but", "not", "from", "this", "that", "his", "her", "its",
+        "our", "out", "one", "two", "of", "in", "to", "my",
+        "la", "el", "on", "de", "be"
     )
+)
+
+# getting the built-in tidytext stop words
+tidytext_stop_words <- tidytext::stop_words |>
+    select(word)
+
+# combining the two stop-word datasets using a full join (I am doing this combining because the tidytext stop words don't include spanish stop words, and many of these movie titles have spanish stop words that I've included in my own stop words tibble)
+all_stop_words <- full_join(my_stop_words, tidytext_stop_words, by = "word")
+
+# splitting titles into individual words and cleaning them up
+title_words <- cleaned_titles |>
+    separate_rows(title, sep = "\\s+") |> # regex 1
+    mutate(
+        word = str_to_lower(title), # string function 1
+        word = str_replace_all(word, "[^a-z]", "") # string function 2, regex 2
+    ) |>
+    filter(
+        str_detect(title, "(?<![A-Za-z])[A-Za-z]{2,}(?![A-Za-z])"), # string function 3, regex 3, and lookaround
+        word != ""
+    ) |>
+    anti_join(all_stop_words, by = "word")
 
 
 #finding the top 3 words for each genre
@@ -127,20 +181,23 @@ ggplot(top_words, aes(x = word, y = frequency)) +
     theme_minimal()
 ```
 
+To see how the most frequent words in movie/TV show titles differed across the various genres I chose, I sorted each of the 42 "listed_in" categories in the original dataset into 14 genres (Action, Comedy, Drama, Horror, Romance, Sci-Fi & Fantasy, Thriller, Mystery, Documentaries, Musical, Crime, Family, International, and Miscellaneous) and identified the top 3 words that appeared in movie titles within all of these genres. Before analyzing the visual, let's discuss what the regular expression in str_detect() ((?<![A-Za-z])[A-Za-z]{2,}(?![A-Za-z])) does in our code. This regular expression helps identify complete words that contain at least two letters. The expression [A-Za-z]{2,} matches a sequence of two or more uppercase or lowercase letters. Then, the negative lookbehind (?<![A-Za-z]) makes sure that the sequence is not immediately preceded by another letter, while the negative lookahead (?![A-Za-z]) makes sure it is not immediately followed by another letter. Thus, these lookarounds help find complete sequences of letters rather than having us match with part of a longer word.
 
-For this first visualization, I wanted to see how the most frequent words in movie/TV show titles differed across the various genres I chose. To do so, I sorted each of the 42 "listed_in" categories in the original dataset into 14 genres (Action, Comedy, Drama, Horror, Romance, Sci-Fi & Fantasy, Thriller, Mystery, Documentaries, Musical, Crime, Family, International, and Miscellaneous) and identified the top 3 words that appeared in movie titles within all of these genres.
-
-Some of the results I found were expected, such as with the crime genre's most popular words in titles ("murder", "killer", and "crime") or with the words in the documentary genre ("world", "story", "life"). Additionally, there are words that appear throughout many genres, like "love" and "christmas". However, the visual also shows us that many of the genres have titles with unintuitive words. For example, "black" is a word that shows up in many titles across genres, but I can't think of why that is.
+Some of the results I found were expected, such as with the crime genre's most popular words in titles ("murder", "killer", and "crime") or with the words in the documentary genre ("world", "story", "life"). Additionally, there are words that appear throughout many genres, like "love" and "Christmas". However, the visual also shows us that many of the genres have titles with unintuitive words. For example, "black" is a word that shows up in many titles across genres, but I can't think of why that is.
 
 Ultimately, this visualization suggests that title vocabulary reflects some of the themes and feelings associated with different genres. For example, words like "christmas" evoke feelings of comfort and joy, and these words are most frequently in romance, comedy, and family titles. On the other hand, words like "murder" and "killer" in movie/TV show titles suggest the title will be a crime-related story, and words like "house" and "dark" used in combination can suggest a horror/thriller title.
 
 
 
-## Visualization 2
+## Changes in Pandemic-Related Vocabulary Before and During COVID-19
+
+The COVID-19 pandemic affected all aspects of everyday life, from going to school to spending time with family and friends. Thus, it makes sense to assume that the widespread effects of this pandemic influenced the way people thought about health, isolation, death, and survival. Because movies and TV shows often reflect the themes and events that are relevant to society, it may be the case that pandemic-related vocabulary became more common in Netflix titles released during this period. To check for this association, we can group words into four categories: disease and illness, death, isolation and lonliness, and fear, survival, and disaster. By comparing the percentage of titles containing words from these categories before and during COVID-19, we will look into whether there were any noticeable differences in the vocabulary used in Netflix titles during the two periods.
 
 ```{r}
-
-# Select movies with known release years
+#| label: fig-pandemic-words
+#| fig-cap: "Percentage of Netflix titles containing vocabulary associated with four pandemic-related themes, comparing titles released in 2019 or earlier with titles released in 2020."
+#| fig-alt: "Grouped bar chart comparing the percentage of Netflix titles containing disease and illness, death, isolation and loneliness, and fear, survival and disaster vocabulary across the two release periods."
+#selecting movies with known release years
 covid_titles <- netflix_titles |>
     filter(!is.na(title),!is.na(release_year)) |>
     mutate(period = ifelse(release_year <= 2019, "Before COVID-19 (2019 and earlier)", "During COVID-19 (2020)")) |>

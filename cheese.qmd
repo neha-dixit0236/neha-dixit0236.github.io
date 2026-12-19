@@ -43,12 +43,14 @@ Cheese.com - World’s Greatest Cheese Resource. (2019). Cheese.Com. https://www
 ```{r}
 library(tidyverse)
 
+#cleaning and wrangling the cheeses dataset
 cheeses2 <- cheeses |>
   filter(!is.na(rind)) |>
   group_by(rind) |>
   summarise(num_cheeses = n()) |>
   mutate(percent = num_cheeses / sum(num_cheeses) * 100)
 
+#creating a bar chart using the wrangled cheeses2 dataset
 ggplot(cheeses2, aes(x = reorder(rind, percent), y = percent)) +
     coord_flip() +
     geom_col() +
