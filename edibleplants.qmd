@@ -28,7 +28,6 @@ The dataset comes from the Edible Plant Database (EPD). The EPD is an outcome of
 
 ### Citation
 
-Edible Plant Database. (n.d.). Edible Plant Database. https://edibleplantdb.org/
 
 
 # Tidy Analysis
@@ -55,8 +54,8 @@ ggplot(edible_plants2, aes(x = cultivation)) +
 
 This bar chart depicts the water requirements of edible plants across different cultivation types. Specifically, it shows the percentage of each cultivation type requires a certain amount of water. As shown in the chart, legumes have the greatest variety in terms of water requirements, with around 20% requiring very low water and a little under 12% of legumes needing high amounts of water to grow. The chart also indicates that a medium water requirement is the most prevalant across all edible plants, regardless of the cultivation type.
 
+# References
 
+Edible Plant Database. (n.d.). Edible Plant Database. https://edibleplantdb.org/
 
-
-
-
+TidyTuesday. (2026, February 3). Edible plants dataset. https://github.com/rforddatascience/tidytuesday/tree/main/data/2026/2026-02-03

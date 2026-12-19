@@ -249,3 +249,8 @@ From the visual, we can see that there was a bit of a spike in the percentage of
 
 While it's possible Covid could have influenced this increase, we cannot determine causality from this bar chart. First, what people classify as pandemic-related vocabulary is subjective, and I only included a handful of words that I personally thought would fit in the pandemic/health/death theme. Also, this dataset only includes titles released in 2020 and before, meaning the "before Covid" category has a much larger number of movies that could match the groups than the "during Covid" group does. Therefore, while the bar chart does show us that movies and shows during Covid have a higher percentage of pandemic-related words, we cannot establish causality between COVID-19 and any changes in movie/show titles.
 
+# References
+
+Bansal, S. (n.d.). Netflix movies and TV shows. Kaggle. https://www.kaggle.com/datasets/shivamb/netflix-shows
+
+TidyTuesday. (2021, April 20). Netflix titles dataset. https://github.com/rfordatascience/tidytuesday/tree/main/data/2021/2021-04-20
