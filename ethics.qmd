@@ -79,7 +79,7 @@ This NYC taxi dataset situation highlights that officials that release data need
 In this situation, these ethical concerns were not necessarily driven by profit; however, they are connected to surveillance. In releasing a dataset with detailed information about millions of trips without adequately protecting the information of the taxi drivers (and indirectly, their passengers), NYC gave the public access to information that could be used to monitor the movements of many people. Additionally, individuals whose information was included in the dataset, as mentioned in the ethical considerations, could not control how other people analyzed or reused their information. Ultimately, this incident highlights the fact that while public access to data is important to benefit a society, these benefits cannot come at the expense of the privacy/safety of those in the dataset. Thus, organizations that collect and release this data have an ethical responsibility to consider the downsides that come with making data public alongside the potential values of releasing it.
 
 
-# Citations
+# References
 
 Goodin, D. (2014, June 23). Poorly anonymized logs reveal NYC cab drivers’ detailed whereabouts. Ars Technica. https://arstechnica.com/tech-policy/2014/06/poorly-anonymized-logs-reveal-nyc-cab-drivers-detailed-whereabouts
 
