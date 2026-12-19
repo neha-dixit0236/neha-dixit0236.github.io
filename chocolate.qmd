@@ -1,6 +1,5 @@
 ---
-title: "Chocolate Bar Ingredients and Ratings"
-description: "A Permutation Test of Chocolate Bar Ratings"
+title: "A Permutation Test of Chocolate Bar Ingredients and Ratings"
 author: Neha Dixit
 date: November 5, 2026
 format:
@@ -13,10 +12,8 @@ execute:
 ---
 
 ```{r}
-
 library(tidyverse)
 chocolate <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-01-18/chocolate.csv')
-
 ```
 
 # Introduction
@@ -44,6 +41,7 @@ This dataset comes from the Flavors of Cacao website. The dataset contains 2,530
 First, we need to make sure the format of our data is correct to allow for the proper analysis. This requires us to change a few components in our dataframe:
 
 ```{r}
+# wrangling the chocolate dataset to remove missing values and create numeric values for the number of ingredients
 chocolate_two <- chocolate |>
     mutate(num_ingredients = as.numeric(str_extract(ingredients, "^\\s*\\d+"))) |>
     filter(!is.na(num_ingredients), !is.na(rating))
@@ -55,13 +53,17 @@ chocolate_two <- chocolate |>
 Before starting our simulation, we should first visualize the relationship between the number of ingredients in a chocolate bar and its average rating. To do this, I grouped the chocolate bars by their number of ingredients and calculated the average rating for each group.
 
 ```{r}
+#| label: fig-ingredient-ratings
+#| fig-cap: "Distribution of chocolate bar ratings across different numbers of ingredients."
+#| fig-alt: "Boxplot comparing chocolate bar ratings for bars containing one through six ingredients. Median ratings are fairly similar across ingredient counts, although the spread of ratings and number of outliers vary. Chocolate bars with two or three ingredients have slightly higher median ratings."
+# creating a boxplot to describe the distribution of ratings for each number of ingredients
 chocolate_two |>
   ggplot(aes(x = factor(num_ingredients), y = rating)) +
   geom_boxplot() +
   labs(
         title = "Number of Chocolate Ingredients vs Average Ratings",
         x = "Number of Ingredients in the Chocolate Bar",
-        y = "Average Rating"
+        y = "Chocolate Bar Rating"
     ) +
     theme_minimal()
 ```
@@ -90,6 +92,7 @@ First, let's calculate the observed correlation in our data. This will be the va
 
 
 ```{r}
+# calculating the correlation that we observe given our dataset
 observed_correlation <- chocolate_two |>
   summarize(observed_correlation = cor(num_ingredients, rating, method = "pearson")) |>
   pull(observed_correlation)
@@ -102,6 +105,7 @@ We get that the observed correlation is -0.0988. This means there is a very weak
 Now, under the null hypothesis, the ratings and the number of ingredients in the chocolate bar are unrelated. Thus, let's simulate this "null world" by randomly shuffling the ratings while leaving the ingredient counts in their original order. We can create a function to do this.
 
 ```{r}
+# creating a function that runs the permutation test one time
 perm_data <- function(rep, data) {
   data |>
     select(num_ingredients, rating) |>
@@ -120,6 +124,7 @@ This function takes in a simulation number and our cleaned chocolate dataset. Th
 In order to complete this simulation, we need to perform this function many times. To do so, we can use map() to repeat our permutation function 5000 times (or any number specified by num_exper in the code) and list_rbind() (to create one final combined dataframe), as shown in the code below:
 
 ```{r}
+# repeating the permutation test 5000 times for correlation between num_ingredients and ratings
 set.seed(47)
 
 num_exper <- 5000
@@ -135,6 +140,10 @@ perm_stats |>
 Now, let's visualize the permutation distribution we've created.
 
 ```{r}
+#| label: fig-permutation-distribution
+#| fig-cap: "Distribution of correlations from 5,000 permutations under the null hypothesis."
+#| fig-alt: "Histogram showing the distribution of Pearson correlation coefficients from 5,000 simulations in which chocolate ratings were randomly shuffled. The distribution is centered around zero. A red vertical line marks the observed correlation of approximately negative 0.0988, which falls in the left tail of the distribution."
+# visualizing the null distribution of correlation coefficients from 5000 simulations and plotting where our observed correlation lies relative to this histogram
 perm_stats |>
   ggplot(aes(x = perm_correlation)) +
   geom_histogram(binwidth = 0.02) +
@@ -156,6 +165,7 @@ We can see from this visualization that the distribution of simulated correlatio
 Finally, let's calculate the p-value from this permutation test:
 
 ```{r}
+# calculating the p-value
 perm_stats |>
   summarize(
     p_value = mean(perm_correlation >= abs(observed_correlation) | perm_correlation <= -abs(observed_correlation))
