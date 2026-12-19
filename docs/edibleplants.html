@@ -384,14 +384,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#about-the-data" id="toc-about-the-data" class="nav-link active" data-scroll-target="#about-the-data">About the data</a>
-  <ul class="collapse">
-  <li><a href="#about-the-dataset" id="toc-about-the-dataset" class="nav-link" data-scroll-target="#about-the-dataset">About the dataset</a>
-  <ul class="collapse">
-  <li><a href="#citation" id="toc-citation" class="nav-link" data-scroll-target="#citation">Citation</a></li>
-  </ul></li>
-  </ul></li>
+  <li><a href="#about-the-data" id="toc-about-the-data" class="nav-link active" data-scroll-target="#about-the-data">About the data</a></li>
   <li><a href="#tidy-analysis" id="toc-tidy-analysis" class="nav-link" data-scroll-target="#tidy-analysis">Tidy Analysis</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
     </div>
@@ -439,14 +434,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="about-the-data" class="level1">
 <h1>About the data</h1>
 <p>The data for this analysis come from the <a href="https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-02-03">TidyTuesday Edible Plants dataset</a>.</p>
-<section id="about-the-dataset" class="level2">
-<h2 class="anchored" data-anchor-id="about-the-dataset">About the dataset</h2>
-<p>The dataset comes from the Edible Plant Database (EPD). The EPD is an outcome of the GROW Observatory, a European Citizen Science project focused on growing food, monitoring land, and sensing soil moisture. This database contains information on 146 edible plant species, from each plant’s idea growing conditions to their time to harvest and germination.</p>
-<section id="citation" class="level3">
-<h3 class="anchored" data-anchor-id="citation">Citation</h3>
-<p>Edible Plant Database. (n.d.). Edible Plant Database. https://edibleplantdb.org/</p>
-</section>
-</section>
+<p>The dataset used in this TidyTuesday comes from the Edible Plant Database (EPD). The EPD is an outcome of the GROW Observatory, a European Citizen Science project focused on growing food, monitoring land, and sensing soil moisture. This database contains information on 146 edible plant species, from each plant’s ideal growing conditions to their time to harvest and germination.</p>
 </section>
 <section id="tidy-analysis" class="level1">
 <h1>Tidy Analysis</h1>
@@ -464,8 +452,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>)) <span class="sc">+</span></span>
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Water Requirements Across Edible Plants"</span>,</span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Type of Edible Plant"</span></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Type of Edible Plant"</span>,</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Proportion of Plants"</span>,</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"Water Requirement"</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div id="fig-plant-water" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A proportional stacked bar chart showing the percentage of edible plants in each cultivation type that require very low, low, medium, or high amounts of water. Legumes show the widest range of water requirements, while medium water requirements is the most common across cultivation types.">
@@ -480,7 +470,12 @@ Figure&nbsp;1: Distribution of water requirements across edible plant cultivatio
 </div>
 </div>
 </div>
-<p>This bar chart depicts the water requirements of edible plants across different cultivation types. Specifically, it shows the percentage of each cultivation type requires a certain amount of water. As shown in the chart, legumes have the greatest variety in terms of water requirements, with around 20% requiring very low water and a little under 12% of legumes needing high amounts of water to grow. The chart also indicates that a medium water requirement is the most prevalant across all edible plants, regardless of the cultivation type.</p>
+<p>This bar chart depicts the water requirements of edible plants across different cultivation types. Specifically, it shows the percentage of each cultivation type requires a certain amount of water. As shown in the chart, legumes have the greatest variety in terms of water requirements, with around 20% requiring very low water and a little under 12% of legumes needing high amounts of water to grow. The chart also indicates that a medium water requirement is the most prevalent across all edible plants, regardless of the cultivation type.</p>
+</section>
+<section id="references" class="level1">
+<h1>References</h1>
+<p>Edible Plant Database. (n.d.). Edible Plant Database. https://edibleplantdb.org/</p>
+<p>TidyTuesday. (2026, February 3). Edible plants dataset. https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-02-03</p>
 
 
 </section>

@@ -472,7 +472,7 @@ window.Quarto = {
 <h1>Introduction</h1>
 <p>Chocolate is one of the most popular sweet treats worldwide, with the global chocolate market valued at approximately $127 billion in 2025 (Grand View Research, 2026). One of the most common forms of chocolate is the chocolate bar, which comes in thousands of different varieties. Chocolate manufacturers, in hopes of differentiating their products, will make chocolate bars with very different ingredients, cocoa percentages, and beans from all over the world. With so much variety, many chocolate connoisseurs focus on the ingredient lists in chocolate bars, often arguing that chocolate bars with fewer ingredients have a better flavor profile.</p>
 <p>For this analysis, we will be looking into whether the number of ingredients in a chocolate bar is associated with a change in the overall rating of the chocolate bar. Specifically, we will be looking at the correlation between the number of ingredients in a chocolate bar and the overall rating for that chocolate bar.</p>
-<p>To do this analysis, we will first find the observed correlation. Then, we will conduct a permutation test (using the Peason correlation coefficient) to check whether our observed correlation could be explained by random variation, and use the results from the simulation to determine whether there is sufficient evidence of an association between the number of ingredients and the chocolate bar rating.</p>
+<p>To do this analysis, we will first find the observed correlation. Then, we will conduct a permutation test (using the Pearson correlation coefficient) to check whether our observed correlation could be explained by random variation, and use the results from the simulation to determine whether there is sufficient evidence of an association between the number of ingredients and the chocolate bar rating.</p>
 </section>
 <section id="about-the-data" class="level1">
 <h1>About the Data</h1>
@@ -497,7 +497,7 @@ window.Quarto = {
 </section>
 <section id="visualizing-our-data" class="level1">
 <h1>Visualizing our Data</h1>
-<p>Before starting our simulation, we should first visualize the relationship between the number of ingredients in a chocolate bar and its average rating. To do this, I grouped the chocolate bars by their number of ingredients and calculated the average rating for each group.</p>
+<p>Before starting our simulation, we should first visualize the relationship between the number of ingredients in a chocolate bar and its ratings. To do this, I grouped the chocolate bars by their number of ingredients and created boxplots for each number of ingredients to better understand each one’s distributions of ratings.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show the code</summary>
@@ -506,7 +506,7 @@ window.Quarto = {
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(num_ingredients), <span class="at">y =</span> rating)) <span class="sc">+</span></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="st">"Number of Chocolate Ingredients vs Average Ratings"</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="st">"Number of Chocolate Ingredients and their Rating Distributions"</span>,</span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">x =</span> <span class="st">"Number of Ingredients in the Chocolate Bar"</span>,</span>
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> <span class="st">"Chocolate Bar Rating"</span></span>
 <span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
@@ -526,12 +526,12 @@ Figure&nbsp;1: Distribution of chocolate bar ratings across different numbers of
 </div>
 </div>
 <p>From the boxplot, we can see that there doesn’t appear to be a strong trend between the number of ingredients in a chocolate bar and the distribution of ratings chocolate bars with that number of ingredients receive. The boxplots highlight that the ratings for chocolate bars with 1 and 6 ingredients are more closely clustered around their medians (a smaller interquartile range) and contain fewer outliers, while chocolate bars with 2 through 5 ratings have the highest interquartile range, indicating more mixed opinions about chocolates with these numbers of ingredients.</p>
-<p>Additinally, the median ratings for chocolate bars fluctuate, ranging from around 2.75 for chocolate bars with 6 ingredients to around 3.25 for chocolates with 2 or 3 ingredients. Since chocolates with 2 and 3 ingredients have the highest median rating, as well as a smaller interquartile range than those with 4 or 5 ingredients, a first glance at this visual might suggest that chocolate bars with 2 or 3 ingredients are associated with higher ratings. However, the differences between the median ratings for all numbers of ingredients is small, meaning this cannot be a definitive conclusion. Furthermore, this plot does not tell us whether the differences in these medians are statistically significant or whether they are due to random variation.</p>
+<p>Additionally, the median ratings for chocolate bars fluctuate, ranging from around 2.75 for chocolate bars with 6 ingredients to around 3.25 for chocolates with 2 or 3 ingredients. Since chocolates with 2 and 3 ingredients have the highest median rating, as well as a smaller interquartile range than those with 4 or 5 ingredients, a first glance at this visual might suggest that chocolate bars with 2 or 3 ingredients are associated with higher ratings. However, the differences between the median ratings for all numbers of ingredients is small, meaning this cannot be a definitive conclusion. Furthermore, this plot does not tell us whether the differences in these medians are statistically significant or whether they are due to random variation.</p>
 <p>Because of this, we will use a simulation (specifically, a permutation test) to test whether our data provides sufficient evidence of a relationship between the number of ingredients in a chocolate bar and its rating.</p>
 </section>
 <section id="conducting-the-simulation" class="level1">
 <h1>Conducting the Simulation</h1>
-<p>We will be conducting a permutation test to investigate whether there is a relationship between the number of ingredients in a chocolate bar and it’s rating. Because we want to analyze the strength and direction of the relationship between these two variables, our statistic of interest will be the Pearson correlation coefficient.</p>
+<p>We will be conducting a permutation test to investigate whether there is a relationship between the number of ingredients in a chocolate bar and its rating. Because we want to analyze the strength and direction of the relationship between these two variables, our statistic of interest will be the Pearson correlation coefficient.</p>
 <p>In order to run a permutation test, we need to establish our hypotheses:</p>
 <p><span class="math display">\[H_0: \text{There is no association between the number of ingredients in a chocolate bar and its rating.}\]</span> <span class="math display">\[H_a: \text{There is an association between the number of ingredients in a chocolate bar and its rating.}\]</span></p>
 <p>We can also write our hypotheses numerically, using the Pearson correlation coefficient, like so: <span class="math display">\[H_0: \rho = 0\]</span> <span class="math display">\[H_a: \rho \neq 0\]</span></p>
@@ -651,7 +651,7 @@ Figure&nbsp;2: Distribution of correlations from 5,000 permutations under the nu
 </section>
 <section id="a-summary-of-the-process" class="level1">
 <h1>A Summary of the Process</h1>
-<p>In this analysis, we explored whether the number of ingredients in a chocolate bar is associated with its overall rating. We started by cleaning our dataset and visualizing the average ratings for chocolate bars with different numbers of ingredients to get a sense of the relationship between the two variables. Then, we calculated the observed correlation and conducted a permutation test by randomly shuffling the ratings 5000 times to create a null distribution. Finally, we compared the observed correlation to this null distribution and calculated a p-value to determine whether there was sufficient evidence of an association between the number of ingredients in a chocolate bar and its rating.</p>
+<p>In this analysis, we explored whether the number of ingredients in a chocolate bar is associated with its overall rating. We started by cleaning our dataset and visualizing the distributions of ratings for chocolate bars with different numbers of ingredients to get a sense of the relationship between the two variables. Then, we calculated the observed correlation and conducted a permutation test by randomly shuffling the ratings 5000 times to create a null distribution. Finally, we compared the observed correlation to this null distribution and calculated a p-value to determine whether there was sufficient evidence of an association between the number of ingredients in a chocolate bar and its rating.</p>
 <p>We found a p-value of 0, meaning we had evidence of an association between the two variables. However, because the observed correlation was -0.0988, we conclude that the relationship between these two variables is very weakly negative and linear.</p>
 </section>
 <section id="references" class="level1">

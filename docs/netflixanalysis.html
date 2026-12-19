@@ -396,6 +396,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#the-most-common-words-across-netflix-genres" id="toc-the-most-common-words-across-netflix-genres" class="nav-link" data-scroll-target="#the-most-common-words-across-netflix-genres">The Most Common Words Across Netflix Genres</a></li>
   <li><a href="#changes-in-pandemic-related-vocabulary-before-and-during-covid-19" id="toc-changes-in-pandemic-related-vocabulary-before-and-during-covid-19" class="nav-link" data-scroll-target="#changes-in-pandemic-related-vocabulary-before-and-during-covid-19">Changes in Pandemic-Related Vocabulary Before and During COVID-19</a></li>
   </ul></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
     </div>
@@ -497,7 +498,7 @@ Figure&nbsp;1: Number of Netflix movies and TV shows by release year.
 </div>
 </div>
 </div>
-<p>From our visual, we can see that the vast majority of movies and TV shows in this dataset were released in the 200s. Additionally, the fill colors in this bar chart show us that this database contains many more movies than TV shows. Ultimately, this graph serves to provide some context for the data in this dataset and helps show how the titles in the dataset are distributed across different time periods. We can now use this context to find more interesting results from the data.</p>
+<p>From our visual, we can see that the vast majority of movies and TV shows in this dataset were released in the 2000s. Additionally, the fill colors in this bar chart show us that this database contains many more movies than TV shows. Ultimately, this graph serves to provide some context for the data in this dataset and helps show how the titles in the dataset are distributed across different time periods. We can now use this context to find more interesting results from the data.</p>
 </section>
 <section id="data-analysis" class="level1">
 <h1>Data Analysis</h1>
@@ -512,34 +513,25 @@ Figure&nbsp;1: Number of Netflix movies and TV shows by release year.
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co">#adding variables and formatting the cleaned_titles dataset</span></span>
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>cleaned_titles <span class="ot">&lt;-</span> cleaned_titles <span class="sc">|&gt;</span></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">listed_in =</span> <span class="fu">str_to_lower</span>(listed_in)) <span class="sc">|&gt;</span> <span class="co">#string function 1</span></span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">genre =</span> <span class="fu">ifelse</span>(</span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>            <span class="fu">str_detect</span>(listed_in, <span class="st">"action"</span>), <span class="st">"Action"</span>, <span class="co">#string function 2</span></span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>            <span class="fu">ifelse</span>(<span class="fu">str_detect</span>(listed_in, <span class="st">"comed"</span>), <span class="st">"Comedy"</span>,</span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>            <span class="fu">ifelse</span>(<span class="fu">str_detect</span>(listed_in, <span class="st">"drama"</span>), <span class="st">"Drama"</span>,</span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>            <span class="fu">ifelse</span>(<span class="fu">str_detect</span>(listed_in, <span class="st">"horror"</span>), <span class="st">"Horror"</span>,</span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>            <span class="fu">ifelse</span>(<span class="fu">str_detect</span>(listed_in, <span class="st">"romant"</span>), <span class="st">"Romance"</span>,</span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>            <span class="fu">ifelse</span>(<span class="fu">str_detect</span>(listed_in, <span class="st">"sci-fi"</span>) <span class="sc">|</span> <span class="fu">str_detect</span>(listed_in, <span class="st">"fantasy"</span>), <span class="st">"Sci-Fi &amp; Fantasy"</span>,</span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>            <span class="fu">ifelse</span>(<span class="fu">str_detect</span>(listed_in, <span class="st">"thriller"</span>), <span class="st">"Thriller"</span>,</span>
-<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>            <span class="fu">ifelse</span>(<span class="fu">str_detect</span>(listed_in, <span class="st">"myster"</span>), <span class="st">"Mystery"</span>,</span>
-<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>            <span class="fu">ifelse</span>(<span class="fu">str_detect</span>(listed_in, <span class="st">"docu"</span>) <span class="sc">|</span> <span class="fu">str_detect</span>(listed_in, <span class="st">"nature"</span>) <span class="sc">|</span> <span class="fu">str_detect</span>(listed_in, <span class="st">"science"</span>), <span class="st">"Documentary"</span>,</span>
-<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>            <span class="fu">ifelse</span>(<span class="fu">str_detect</span>(listed_in, <span class="st">"music"</span>), <span class="st">"Musical"</span>,</span>
-<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>            <span class="fu">ifelse</span>(<span class="fu">str_detect</span>(listed_in, <span class="st">"crime"</span>), <span class="st">"Crime"</span>,</span>
-<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>            <span class="fu">ifelse</span>(<span class="fu">str_detect</span>(listed_in, <span class="st">"children"</span>) <span class="sc">|</span> <span class="fu">str_detect</span>(listed_in, <span class="st">"kid"</span>) <span class="sc">|</span> <span class="fu">str_detect</span>(listed_in, <span class="st">"teen"</span>) <span class="sc">|</span> <span class="fu">str_detect</span>(listed_in, <span class="st">"family"</span>), <span class="st">"Family"</span>, </span>
-<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>            <span class="fu">ifelse</span>(<span class="fu">str_detect</span>(listed_in, <span class="st">"international"</span>) <span class="sc">|</span> <span class="fu">str_detect</span>(listed_in, <span class="st">"british"</span>) <span class="sc">|</span> <span class="fu">str_detect</span>(listed_in, <span class="st">"korean"</span>) <span class="sc">|</span> <span class="fu">str_detect</span>(listed_in, <span class="st">"spanish"</span>), <span class="st">"International"</span>,</span>
-<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>            <span class="st">"Miscellaneous"</span>))))))))))))))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">listed_in =</span> <span class="fu">str_to_lower</span>(listed_in)) <span class="sc">|&gt;</span> </span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>        <span class="at">genre =</span> <span class="fu">case_when</span>(</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>            <span class="fu">str_detect</span>(listed_in, <span class="st">"action"</span>) <span class="sc">~</span> <span class="st">"Action"</span>,</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>            <span class="fu">str_detect</span>(listed_in, <span class="st">"comed"</span>) <span class="sc">~</span> <span class="st">"Comedy"</span>,</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>            <span class="fu">str_detect</span>(listed_in, <span class="st">"drama"</span>) <span class="sc">~</span> <span class="st">"Drama"</span>,</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>            <span class="fu">str_detect</span>(listed_in, <span class="st">"horror"</span>) <span class="sc">~</span> <span class="st">"Horror"</span>,</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>            <span class="fu">str_detect</span>(listed_in, <span class="st">"romant"</span>) <span class="sc">~</span> <span class="st">"Romance"</span>,</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>            <span class="fu">str_detect</span>(listed_in, <span class="st">"sci-fi"</span>) <span class="sc">|</span> <span class="fu">str_detect</span>(listed_in, <span class="st">"fantasy"</span>) <span class="sc">~</span> <span class="st">"Sci-Fi &amp; Fantasy"</span>,</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>            <span class="fu">str_detect</span>(listed_in, <span class="st">"thriller"</span>) <span class="sc">~</span> <span class="st">"Thriller"</span>,</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>            <span class="fu">str_detect</span>(listed_in, <span class="st">"myster"</span>) <span class="sc">~</span> <span class="st">"Mystery"</span>,</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>            <span class="fu">str_detect</span>(listed_in, <span class="st">"docu"</span>) <span class="sc">|</span> <span class="fu">str_detect</span>(listed_in, <span class="st">"nature"</span>) <span class="sc">|</span> <span class="fu">str_detect</span>(listed_in, <span class="st">"science"</span>) <span class="sc">~</span> <span class="st">"Documentary"</span>,</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>            <span class="fu">str_detect</span>(listed_in, <span class="st">"music"</span>) <span class="sc">~</span> <span class="st">"Musical"</span>,</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>            <span class="fu">str_detect</span>(listed_in, <span class="st">"crime"</span>) <span class="sc">~</span> <span class="st">"Crime"</span>,</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>            <span class="fu">str_detect</span>(listed_in, <span class="st">"children"</span>) <span class="sc">|</span> <span class="fu">str_detect</span>(listed_in, <span class="st">"kid"</span>) <span class="sc">|</span> <span class="fu">str_detect</span>(listed_in, <span class="st">"teen"</span>) <span class="sc">|</span> <span class="fu">str_detect</span>(listed_in, <span class="st">"family"</span>) <span class="sc">~</span> <span class="st">"Family"</span>,</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>            <span class="fu">str_detect</span>(listed_in, <span class="st">"international"</span>) <span class="sc">|</span> <span class="fu">str_detect</span>(listed_in, <span class="st">"british"</span>) <span class="sc">|</span> <span class="fu">str_detect</span>(listed_in, <span class="st">"korean"</span>) <span class="sc">|</span> <span class="fu">str_detect</span>(listed_in, <span class="st">"spanish"</span>) <span class="sc">~</span> <span class="st">"International"</span>,</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>        <span class="cn">TRUE</span> <span class="sc">~</span> <span class="st">"Miscellaneous"</span></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <section id="the-most-common-words-across-netflix-genres" class="level2">
@@ -625,7 +617,7 @@ Figure&nbsp;2: The three most frequently occurring words in Netflix titles acros
 </section>
 <section id="changes-in-pandemic-related-vocabulary-before-and-during-covid-19" class="level2">
 <h2 class="anchored" data-anchor-id="changes-in-pandemic-related-vocabulary-before-and-during-covid-19">Changes in Pandemic-Related Vocabulary Before and During COVID-19</h2>
-<p>The COVID-19 pandemic affected all aspects of everyday life, from going to school to spending time with family and friends. Thus, it makes sense to assume that the widespread effects of this pandemic influenced the way people thought about health, isolation, death, and survival. Because movies and TV shows often reflect the themes and events that are relevant to society, it may be the case that pandemic-related vocabulary became more common in Netflix titles released during this period. To check for this association, we can group words into four categories: disease and illness, death, isolation and lonliness, and fear, survival, and disaster. By comparing the percentage of titles containing words from these categories before and during COVID-19, we will look into whether there were any noticeable differences in the vocabulary used in Netflix titles during the two periods.</p>
+<p>The COVID-19 pandemic affected all aspects of everyday life, from going to school to spending time with family and friends. Thus, it makes sense to assume that the widespread effects of this pandemic influenced the way people thought about health, isolation, death, and survival. Because movies and TV shows often reflect the themes and events that are relevant to society, it may be the case that pandemic-related vocabulary became more common in Netflix titles released during this period. To check for this association, we can group words into four categories: disease and illness, death, isolation and loneliness, and fear, survival, and disaster. By comparing the percentage of titles containing words from these categories before and during COVID-19, we will look into whether there were any noticeable differences in the vocabulary used in Netflix titles during the two periods.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show the code</summary>
@@ -674,10 +666,10 @@ Figure&nbsp;2: The three most frequently occurring words in Netflix titles acros
 <span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">20</span>, <span class="at">hjust =</span> <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div id="fig-pandemic-words" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A grouped bar chart comparing the percentage of Netflix titles containing disease and illness, death, isolation and loneliness, and fear, survival and disaster themed words across the two release periods. Death-related vocabulary in Netflix titles rose from 1% of all Netflix titles before COVID-19 to around 3% during COVID-19">
+<div id="fig-pandemic-words" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A grouped bar chart comparing the percentage of Netflix titles containing disease and illness, death, isolation and loneliness, and fear, survival and disaster themed words across the two release periods. Death-related vocabulary in Netflix titles rose from 1.75% of all Netflix titles before COVID-19 to around 3.2% during COVID-19">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-pandemic-words-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="netflixanalysis_files/figure-html/fig-pandemic-words-1.png" class="img-fluid figure-img" alt="A grouped bar chart comparing the percentage of Netflix titles containing disease and illness, death, isolation and loneliness, and fear, survival and disaster themed words across the two release periods. Death-related vocabulary in Netflix titles rose from 1% of all Netflix titles before COVID-19 to around 3% during COVID-19" width="672">
+<img src="netflixanalysis_files/figure-html/fig-pandemic-words-1.png" class="img-fluid figure-img" alt="A grouped bar chart comparing the percentage of Netflix titles containing disease and illness, death, isolation and loneliness, and fear, survival and disaster themed words across the two release periods. Death-related vocabulary in Netflix titles rose from 1.75% of all Netflix titles before COVID-19 to around 3.2% during COVID-19" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pandemic-words-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;3: Percentage of Netflix titles containing vocabulary associated with four pandemic-related themes, comparing titles released before and during COVID-19.
@@ -689,9 +681,14 @@ Figure&nbsp;3: Percentage of Netflix titles containing vocabulary associated wit
 <p>For the second visual, I wanted to see if there was a difference in the types of words in titles before and during Covid-19. Thus, I created four categories of pandemic-related words: words surrounding death, words about diseases, words corresponding with fear, survival, and disaster, and finally, words associated with being isolated. Movies/TV shows that were released in 2019 or before, I classified as “Before Covid”, and any movies/shows released from 2020 were considered “During Covid” titles. Each bar chart on this visual represents the percentage of titles within each time period that have words that fit in each of these categories.</p>
 <p>From the visual, we can see that there was a bit of a spike in the percentage of movie/show titles that contained words associated with death during Covid. Specifically, around 1.75% of all movies released before 2019 contained words associated with death, while around 3.2% of movies released in 2020 had titles with words related to death. There is also an increase in the percentage of movie/show titles that contained words associated with disease during Covid, with around 0.10% of titles containing words associated with illness before 2019 and around 0.70% of titles containing these types of words during Covid. However, the other two categories do not show a significant increase in percentage of titles containing these words between the two time periods, with the percentage of titles containing isolation and fear/survival themes actually decreasing between before and during Covid.</p>
 <p>While it’s possible Covid could have influenced this increase, we cannot determine causality from this bar chart. First, what people classify as pandemic-related vocabulary is subjective, and I only included a handful of words that I personally thought would fit in the pandemic/health/death theme. Also, this dataset only includes titles released in 2020 and before, meaning the “before Covid” category has a much larger number of movies that could match the groups than the “during Covid” group does. Therefore, while the bar chart does show us that movies and shows during Covid have a higher percentage of pandemic-related words, we cannot establish causality between COVID-19 and any changes in movie/show titles.</p>
-
-
 </section>
+</section>
+<section id="references" class="level1">
+<h1>References</h1>
+<p>Bansal, S. (n.d.). Netflix movies and TV shows. Kaggle. https://www.kaggle.com/datasets/shivamb/netflix-shows</p>
+<p>TidyTuesday. (2021, April 20). Netflix titles dataset. https://github.com/rfordatascience/tidytuesday/tree/main/data/2021/2021-04-20</p>
+
+
 </section>
 
 </main> <!-- /main -->
