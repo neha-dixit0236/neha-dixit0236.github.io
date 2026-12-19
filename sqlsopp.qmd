@@ -256,4 +256,3 @@ However, while this analysis highlights that there are associations between sear
 Pierson, E., Simoiu, C., Overgoor, J., Corbett-Davies, S., Jenson, D., Shoemaker, A., Ramachandran, V., Barghouty, P., Phillips, C., Shroff, R., & Goel, S. (2020). A large-scale analysis of racial disparities in police stops across the United States. Nature Human Behaviour, 4, 736–745. https://doi.org/10.1038/s41562-020-0858-1
 
 Stanford Open Policing Project. (n.d.). *Data*. Stanford University. https://openpolicing.stanford.edu/data/
-
