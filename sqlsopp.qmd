@@ -49,6 +49,7 @@ First, let's look more closely at the datasets we will be using for our research
 --| connection: con_traffic
 --| max.print: -1
 
+-- counting the total stops and identify the date range for each department
 SELECT
     'Charlotte' AS department,
     COUNT(*) AS total_stops,
@@ -74,6 +75,7 @@ SELECT
     MAX(date) AS last_stop_date
 FROM nc_raleigh_2020_04_01
 
+-- organizing the results alphabetically by department
 ORDER BY department;
 ```
 
@@ -88,6 +90,7 @@ Now, we can combine the information from the Charlotte, Durham, and Raleigh data
 --| max.print: -1
 --| output.var: race_sex_summary
 
+-- selecting demographic groups and calculate their traffic stop search rates
 SELECT
     department,
     subject_race AS race_group,
@@ -96,6 +99,7 @@ SELECT
     SUM(search_conducted) AS total_searches,
     ROUND(100 * AVG(search_conducted), 2) AS search_rate_pct
 FROM (
+    -- combining the traffic stop records from all three departments
     SELECT
         'Charlotte' AS department,
         subject_race,
@@ -121,12 +125,18 @@ FROM (
         search_conducted
     FROM nc_raleigh_2020_04_01
 ) AS all_stops
+
+-- removing records with missing demographic information or invalid search outcomes
 WHERE subject_race IS NOT NULL
   AND subject_race <> ''
   AND subject_sex IS NOT NULL
   AND subject_sex <> ''
   AND search_conducted IN (0, 1)
+
+-- grouping records by department, race, and sex to calculate search rates
 GROUP BY department, subject_race, subject_sex
+
+-- sorting the results by department, race, and sex
 ORDER BY department, race_group, sex_group;
 ```
 
@@ -139,6 +149,7 @@ Finally, we can calculate the percentage of traffic stops that resulted in searc
 --| max.print: -1
 --| output.var: yearly_summary
 
+-- calculating annual traffic stop search rates for each department
 SELECT
     department,
     YEAR(date) AS stop_year,
@@ -146,6 +157,7 @@ SELECT
     SUM(search_conducted) AS total_searches,
     ROUND(100 * AVG(search_conducted), 2) AS search_rate_pct
 FROM (
+    -- combining the traffic stop records from all three departments
     SELECT
         'Charlotte' AS department,
         date,
@@ -174,13 +186,19 @@ FROM (
         search_conducted
     FROM nc_raleigh_2020_04_01
 ) AS all_stops
+
+-- excluding records with missing dates, demographic information, or invalid search outcomes
 WHERE date IS NOT NULL
   AND subject_race IS NOT NULL
   AND subject_race <> ''
   AND subject_sex IS NOT NULL
   AND subject_sex <> ''
   AND search_conducted IN (0, 1)
+
+-- grouping records by department and year to compare annual search rates
 GROUP BY department, YEAR(date)
+
+-- sorting the results by department and year
 ORDER BY department, stop_year;
 ```
 

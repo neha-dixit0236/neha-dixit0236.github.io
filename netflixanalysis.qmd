@@ -67,7 +67,7 @@ ggplot(release_year_counts, aes(x = release_year, y = n, fill = type)) +
     theme_minimal()
 ```
 
-From our visual, we can see that the vast majority of movies and TV shows in this dataset were released in the 200s. Additionally, the fill colors in this bar chart show us that this database contains many more movies than TV shows. Ultimately, this graph serves to provide some context for the data in this dataset and helps show how the titles in the dataset are distributed across different time periods. We can now use this context to find more interesting results from the data.
+From our visual, we can see that the vast majority of movies and TV shows in this dataset were released in the 2000s. Additionally, the fill colors in this bar chart show us that this database contains many more movies than TV shows. Ultimately, this graph serves to provide some context for the data in this dataset and helps show how the titles in the dataset are distributed across different time periods. We can now use this context to find more interesting results from the data.
 
 
 # Data Analysis
@@ -81,34 +81,25 @@ cleaned_titles <- netflix_titles |>
 
 #adding variables and formatting the cleaned_titles dataset
 cleaned_titles <- cleaned_titles |>
-    mutate(listed_in = str_to_lower(listed_in)) |> #string function 1
-    mutate(genre = ifelse(
-            str_detect(listed_in, "action"), "Action", #string function 2
-
-            ifelse(str_detect(listed_in, "comed"), "Comedy",
-
-            ifelse(str_detect(listed_in, "drama"), "Drama",
-
-            ifelse(str_detect(listed_in, "horror"), "Horror",
-
-            ifelse(str_detect(listed_in, "romant"), "Romance",
-
-            ifelse(str_detect(listed_in, "sci-fi") | str_detect(listed_in, "fantasy"), "Sci-Fi & Fantasy",
-
-            ifelse(str_detect(listed_in, "thriller"), "Thriller",
-
-            ifelse(str_detect(listed_in, "myster"), "Mystery",
-
-            ifelse(str_detect(listed_in, "docu") | str_detect(listed_in, "nature") | str_detect(listed_in, "science"), "Documentary",
-
-            ifelse(str_detect(listed_in, "music"), "Musical",
-
-            ifelse(str_detect(listed_in, "crime"), "Crime",
-
-            ifelse(str_detect(listed_in, "children") | str_detect(listed_in, "kid") | str_detect(listed_in, "teen") | str_detect(listed_in, "family"), "Family", 
-
-            ifelse(str_detect(listed_in, "international") | str_detect(listed_in, "british") | str_detect(listed_in, "korean") | str_detect(listed_in, "spanish"), "International",
-            "Miscellaneous"))))))))))))))
+    mutate(listed_in = str_to_lower(listed_in)) |> 
+    mutate(
+        genre = case_when(
+            str_detect(listed_in, "action") ~ "Action",
+            str_detect(listed_in, "comed") ~ "Comedy",
+            str_detect(listed_in, "drama") ~ "Drama",
+            str_detect(listed_in, "horror") ~ "Horror",
+            str_detect(listed_in, "romant") ~ "Romance",
+            str_detect(listed_in, "sci-fi") | str_detect(listed_in, "fantasy") ~ "Sci-Fi & Fantasy",
+            str_detect(listed_in, "thriller") ~ "Thriller",
+            str_detect(listed_in, "myster") ~ "Mystery",
+            str_detect(listed_in, "docu") | str_detect(listed_in, "nature") | str_detect(listed_in, "science") ~ "Documentary",
+            str_detect(listed_in, "music") ~ "Musical",
+            str_detect(listed_in, "crime") ~ "Crime",
+            str_detect(listed_in, "children") | str_detect(listed_in, "kid") | str_detect(listed_in, "teen") | str_detect(listed_in, "family") ~ "Family",
+            str_detect(listed_in, "international") | str_detect(listed_in, "british") | str_detect(listed_in, "korean") | str_detect(listed_in, "spanish") ~ "International",
+        TRUE ~ "Miscellaneous"
+        )
+    )
         
 ```
 
@@ -191,12 +182,12 @@ Ultimately, this visualization suggests that title vocabulary reflects some of t
 
 ## Changes in Pandemic-Related Vocabulary Before and During COVID-19
 
-The COVID-19 pandemic affected all aspects of everyday life, from going to school to spending time with family and friends. Thus, it makes sense to assume that the widespread effects of this pandemic influenced the way people thought about health, isolation, death, and survival. Because movies and TV shows often reflect the themes and events that are relevant to society, it may be the case that pandemic-related vocabulary became more common in Netflix titles released during this period. To check for this association, we can group words into four categories: disease and illness, death, isolation and lonliness, and fear, survival, and disaster. By comparing the percentage of titles containing words from these categories before and during COVID-19, we will look into whether there were any noticeable differences in the vocabulary used in Netflix titles during the two periods.
+The COVID-19 pandemic affected all aspects of everyday life, from going to school to spending time with family and friends. Thus, it makes sense to assume that the widespread effects of this pandemic influenced the way people thought about health, isolation, death, and survival. Because movies and TV shows often reflect the themes and events that are relevant to society, it may be the case that pandemic-related vocabulary became more common in Netflix titles released during this period. To check for this association, we can group words into four categories: disease and illness, death, isolation and loneliness, and fear, survival, and disaster. By comparing the percentage of titles containing words from these categories before and during COVID-19, we will look into whether there were any noticeable differences in the vocabulary used in Netflix titles during the two periods.
 
 ```{r}
 #| label: fig-pandemic-words
 #| fig-cap: "Percentage of Netflix titles containing vocabulary associated with four pandemic-related themes, comparing titles released before and during COVID-19."
-#| fig-alt: "A grouped bar chart comparing the percentage of Netflix titles containing disease and illness, death, isolation and loneliness, and fear, survival and disaster themed words across the two release periods. Death-related vocabulary in Netflix titles rose from 1% of all Netflix titles before COVID-19 to around 3% during COVID-19"
+#| fig-alt: "A grouped bar chart comparing the percentage of Netflix titles containing disease and illness, death, isolation and loneliness, and fear, survival and disaster themed words across the two release periods. Death-related vocabulary in Netflix titles rose from 1.75% of all Netflix titles before COVID-19 to around 3.2% during COVID-19"
 #selecting movies with known release years
 covid_titles <- netflix_titles |>
     filter(!is.na(title),!is.na(release_year)) |>
