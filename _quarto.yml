@@ -23,9 +23,6 @@ website:
       - text: SQL Analysis
         menu:
           - href: sqlsopp.qmd
-      - text: Presentation
-        menu:
-          - href: presentation.qmd
 
 
 format:
