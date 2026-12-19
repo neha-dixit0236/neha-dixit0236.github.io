@@ -48,7 +48,7 @@ Before looking at the words used in Netflix titles, let's gain a better understa
 ```{r}
 #| label: fig-release-years
 #| fig-cap: "Number of Netflix movies and TV shows by release year."
-#| fig-alt: "Bar chart showing the number of Netflix movies and TV shows for each release year. The bars are separated by title type."
+#| fig-alt: "Bar chart that shows the number of Netflix movies and TV shows for each release year from 1925 to 2025. The bars are separated by title type, which in this case is movies or TV shows. The vast majority of movies and TV shows in this dataset were produced in the 2000s, and there are more movies in this database than TV shows."
 
 # counting the number of movies and TV shows released each year
 release_year_counts <- netflix_titles |>
@@ -195,8 +195,8 @@ The COVID-19 pandemic affected all aspects of everyday life, from going to schoo
 
 ```{r}
 #| label: fig-pandemic-words
-#| fig-cap: "Percentage of Netflix titles containing vocabulary associated with four pandemic-related themes, comparing titles released in 2019 or earlier with titles released in 2020."
-#| fig-alt: "Grouped bar chart comparing the percentage of Netflix titles containing disease and illness, death, isolation and loneliness, and fear, survival and disaster vocabulary across the two release periods."
+#| fig-cap: "Percentage of Netflix titles containing vocabulary associated with four pandemic-related themes, comparing titles released before and during COVID-19."
+#| fig-alt: "A grouped bar chart comparing the percentage of Netflix titles containing disease and illness, death, isolation and loneliness, and fear, survival and disaster themed words across the two release periods. Death-related vocabulary in Netflix titles rose from 1% of all Netflix titles before COVID-19 to around 3% during COVID-19"
 #selecting movies with known release years
 covid_titles <- netflix_titles |>
     filter(!is.na(title),!is.na(release_year)) |>
@@ -209,8 +209,6 @@ covid_titles <- netflix_titles |>
     mutate(isolation = str_detect(str_to_lower(title),"\\b(alone|lonely|loneliness|isolation|isolated|quarantine|lockdown|trapped|confined|separated|solitude|abandoned|stranded|deserted|hidden|missing|escape|prison|captive|imprisoned|locked|room|cabin|shelter|exile|outsider|cage|lone|lock)\\b")) |>
 
     mutate(fear_survival = str_detect(str_to_lower(title),"\\b(fear|afraid|terror|terrified|panic|nightmare|survive|survival|survivor|apocalypse|apocalyptic|disaster|catastrophe|danger|threat|warning|destruction|collapse|end|extinction|invasion|attack|crisis|emergency|sacrifice|shelter|escape|chaos|doom|doomed|scared|panic|petrify)\\b"))
-
-
 
 #converting the four theme columns into rows
 covid_word_counts <- covid_titles |>
@@ -242,7 +240,6 @@ ggplot(covid_word_counts, aes(x = theme, y = percentage, fill = period)) +
     ) +
     theme_minimal() +
     theme(axis.text.x = element_text(angle = 20, hjust = 1))
-
 ```
 
 

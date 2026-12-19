@@ -55,7 +55,7 @@ Before starting our simulation, we should first visualize the relationship betwe
 ```{r}
 #| label: fig-ingredient-ratings
 #| fig-cap: "Distribution of chocolate bar ratings across different numbers of ingredients."
-#| fig-alt: "Boxplot comparing chocolate bar ratings for bars containing one through six ingredients. Median ratings are fairly similar across ingredient counts, although the spread of ratings and number of outliers vary. Chocolate bars with two or three ingredients have slightly higher median ratings."
+#| fig-alt: "Boxplots comparing chocolate bar ratings for bars containing one through six ingredients. Median ratings are similar across ingredient counts, but the spread of ratings and number of outliers vary. Chocolate bars with two or three ingredients have the highest median ratings at around 3.25."
 # creating a boxplot to describe the distribution of ratings for each number of ingredients
 chocolate_two |>
   ggplot(aes(x = factor(num_ingredients), y = rating)) +
@@ -142,7 +142,7 @@ Now, let's visualize the permutation distribution we've created.
 ```{r}
 #| label: fig-permutation-distribution
 #| fig-cap: "Distribution of correlations from 5,000 permutations under the null hypothesis."
-#| fig-alt: "Histogram showing the distribution of Pearson correlation coefficients from 5,000 simulations in which chocolate ratings were randomly shuffled. The distribution is centered around zero. A red vertical line marks the observed correlation of approximately negative 0.0988, which falls in the left tail of the distribution."
+#| fig-alt: "A histogram showing the distribution of Pearson correlation coefficients from 5,000 simulations where chocolate ratings were randomly shuffled. The distribution is centered around zero. A red vertical line marks the observed correlation of approximately negative 0.0988, which falls in the left tail of the distribution."
 # visualizing the null distribution of correlation coefficients from 5000 simulations and plotting where our observed correlation lies relative to this histogram
 perm_stats |>
   ggplot(aes(x = perm_correlation)) +

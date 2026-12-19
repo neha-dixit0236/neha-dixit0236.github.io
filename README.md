@@ -2,7 +2,7 @@
 ## Author: Neha Dixit
 
 ### Overview
-This website showcases five data science prjects completed over the semester. Using a variety of datasets, these projects use various data analsyis techniques, statistical methods, and data visualizations to explore a variety of datasets. My emphasis throughout these projects is to focus on one or more aspects of the data science process: data acquisition, data exploration, data visualization, data conclusions, and data communication.
+This website showcases five data science prjects completed over this semester. Using a variety of datasets, these projects use various data analsyis techniques, statistical methods, and data visualizations to communicate patterns and relationships present in multiple datasets. My emphasis throughout these projects is to focus on one or more aspects of the data science process: data acquisition, data exploration, data visualization, data conclusions, and data communication.
 
 Throughout these projects, I worked in R and SQL to clean, organize, and analyze data in a digestible way. My projects span a variety of topics, from food and entertainment to statistical analysis, data privacy, and racial and sex differences in traffic stop searches. Below is a more detailed description of the indiviual projects on my website:
 

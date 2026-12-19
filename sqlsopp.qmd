@@ -196,6 +196,7 @@ ORDER BY department, stop_year;
 #| fig-alt: "Grouped bar chart comparing traffic stop search rates for male and female drivers across racial groups in Charlotte, Durham, and Raleigh. Male drivers have higher search rates than female drivers across the displayed racial groups. Black and Hispanic male drivers generally have the highest search rates."
 library(tidyverse)
 
+# creating a bar chart to compare traffic stop search rates for male and female drivers across the racial groups
 ggplot(
   race_sex_summary,
   aes(x = search_rate_pct, y = race_group, fill = sex_group)) +
@@ -219,6 +220,8 @@ The visual above compares traffic stop search rates across different race and se
 #| label: fig-search-over-time
 #| fig-cap: "Annual traffic stop search rates in Charlotte, Durham, and Raleigh from 2001 through 2015."
 #| fig-alt: "Line chart showing annual traffic stop search rates from 2001 to 2015 for Charlotte, Durham, and Raleigh. Search rates fluctuate over time, with Charlotte generally declining after higher rates in the middle of the period, Durham remaining relatively high toward 2015, and Raleigh declining before increasing again."
+
+# creating a line chart to show overall search rates in the three cities from 2001-2015
 ggplot(
   yearly_summary,
   aes(x = stop_year, y = search_rate_pct, color = department, group = department)) +

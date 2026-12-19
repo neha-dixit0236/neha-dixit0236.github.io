@@ -16,7 +16,6 @@ execute:
 
 ```{r}
 cheeses <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2024/2024-06-04/cheeses.csv')
-
 ```
 
 

@@ -14,7 +14,6 @@ execute:
 
 ```{r}
 edible_plants <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2026/2026-02-03/edible_plants.csv')
-
 ```
 
 # About the data
@@ -37,7 +36,7 @@ Edible Plant Database. (n.d.). Edible Plant Database. https://edibleplantdb.org/
 ```{r}
 #| label: fig-plant-water
 #| fig-cap: "Distribution of water requirements across edible plant cultivation types."
-#| fig-alt: "Proportional stacked bar chart showing the percentage of edible plants in each cultivation type that require very low, low, medium, or high amounts of water. Legumes show a particularly wide range of water requirements, while medium water requirements are common across cultivation types."
+#| fig-alt: "A proportional stacked bar chart showing the percentage of edible plants in each cultivation type that require very low, low, medium, or high amounts of water. Legumes show the widest range of water requirements, while medium water requirements is the most common across cultivation types."
 library(tidyverse)
 
 #making a bar chart depicting the various water requirements across the types of edible plants
