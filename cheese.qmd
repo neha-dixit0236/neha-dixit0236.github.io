@@ -1,6 +1,5 @@
 ---
-title: "Cheese"
-description: "Analysis of Cheese Data from TidyTuesday"
+title: "An Analysis of Cheese Data from TidyTuesday"
 author: Neha Dixit
 date: September 28, 2026
 

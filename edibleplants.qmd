@@ -1,6 +1,5 @@
 ---
-title: "Edible Plants"
-description: "Analysis of Edible Plant Data from TidyTuesday"
+title: "An Analysis of Edible Plant Data from TidyTuesday"
 author: Neha Dixit
 date: September 28, 2026
 format:
