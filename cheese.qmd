@@ -38,9 +38,10 @@ Cheese.com - World’s Greatest Cheese Resource. (2019). Cheese.Com. https://www
 
 # Tidy Analysis
 
-
-
 ```{r}
+#| label: fig-cheese-rinds
+#| fig-cap: "Percentage of cheeses in the dataset by rind type."
+#| fig-alt: "Horizontal bar chart showing the percentage of cheeses with each rind type. Natural rinds account for about half of the cheeses, while edible rinds make up the smallest percentage."
 library(tidyverse)
 
 #cleaning and wrangling the cheeses dataset

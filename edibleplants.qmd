@@ -36,6 +36,9 @@ Edible Plant Database. (n.d.). Edible Plant Database. https://edibleplantdb.org/
 # Tidy Analysis
 
 ```{r}
+#| label: fig-plant-water
+#| fig-cap: "Distribution of water requirements across edible plant cultivation types."
+#| fig-alt: "Proportional stacked bar chart showing the percentage of edible plants in each cultivation type that require very low, low, medium, or high amounts of water. Legumes show a particularly wide range of water requirements, while medium water requirements are common across cultivation types."
 library(tidyverse)
 
 #making a bar chart depicting the various water requirements across the types of edible plants
