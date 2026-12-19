@@ -247,6 +247,9 @@ ggplot(
 
 This visual compares the percentage of traffic stops that resulted in a search each year from 2001 to 2015 across three North Carolina police departments: Charlotte, Durham, and Raleigh. Looking at the visual, we can see that the search rates for all three departments fluctuated throughout this time span, and that the trends of search rates differed based on the department. For example, Charlotte experienced higher search rates in earlier years, with a search rate of around 8.5% from 2005-2007, before dropping to almost 4% by 2015. On the other hand, Durham's search rates increased in early years and remained relatively high by 2015, with a search rate of around 7% in 2015. Lastly, Raleigh showed a general downwards trend in search rates after 2005, reaching a low of around 2.4% in 2011, before increasing to around 5% by the end of the period.
 
+```{sql}
+dbDisconnect(con_traffic, shutdown = TRUE)
+```
 
 # Conclusion
 
@@ -257,4 +260,6 @@ Based on the analysis above, there do appear to be differences in traffic stop s
 # References
 
 Pierson, E., Simoiu, C., Overgoor, J., Corbett-Davies, S., Jenson, D., Shoemaker, A., Ramachandran, V., Barghouty, P., Phillips, C., Shroff, R., & Goel, S. (2020). A large-scale analysis of racial disparities in police stops across the United States. Nature Human Behaviour, 4, 736–745. https://doi.org/10.1038/s41562-020-0858-1
+
+Stanford Open Policing Project. (n.d.). *Data*. Stanford University. https://openpolicing.stanford.edu/data/
 
